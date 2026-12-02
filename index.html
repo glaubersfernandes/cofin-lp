@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://fintogether.com.br/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#4f46e5" />
     <title>FinTogether | Gestão Financeira Pessoal e para Casais</title>
@@ -10,13 +11,125 @@
       name="description"
       content="Organize a vida financeira a dois ou individualmente em um só lugar. Visão Meu, Seu e Nosso, faturas de cartão, metas do casal, OFX e investimentos B3/Cripto em tempo real."
     />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="FinTogether" />
     <meta property="og:title" content="FinTogether — Chega de brigas por planilhas. Finanças a dois em tempo real." />
     <meta
       property="og:description"
       content="Contas conjuntas e individuais, faturas de cartão, metas do casal e investimentos — cada um com seu próprio login."
     />
-    <meta property="og:url" content="https://fintogether.com.br" />
+    <meta property="og:url" content="https://fintogether.com.br/" />
+    <meta property="og:image" content="https://fintogether.com.br/brag.jpg" />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta
+      property="og:image:alt"
+      content="FinTogether — Gestão financeira pessoal e para casais em tempo real"
+    />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FinTogether — Chega de brigas por planilhas. Finanças a dois em tempo real." />
+    <meta
+      name="twitter:description"
+      content="Contas conjuntas e individuais, faturas de cartão, metas do casal e investimentos — cada um com seu próprio login."
+    />
+    <meta name="twitter:image" content="https://fintogether.com.br/brag.jpg" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "FinTogether",
+            "url": "https://fintogether.com.br/",
+            "image": "https://fintogether.com.br/brag.jpg",
+            "description": "Organize a vida financeira a dois ou individualmente em um só lugar. Visão Meu, Seu e Nosso, faturas de cartão, metas do casal, OFX e investimentos B3/Cripto em tempo real.",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Web, iOS, Android",
+            "inLanguage": "pt-BR",
+            "publisher": {
+              "@type": "Organization",
+              "name": "G3S Tecnologia"
+            },
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Starter",
+                "price": "0",
+                "priceCurrency": "BRL",
+                "url": "https://app.fintogether.com.br/register?plan=STARTER"
+              },
+              {
+                "@type": "Offer",
+                "name": "Pro Individual",
+                "price": "19.90",
+                "priceCurrency": "BRL",
+                "url": "https://app.fintogether.com.br/register?plan=PRO"
+              },
+              {
+                "@type": "Offer",
+                "name": "Casal & Família",
+                "price": "29.90",
+                "priceCurrency": "BRL",
+                "url": "https://app.fintogether.com.br/register?plan=FAMILY"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Precisamos pagar duas assinaturas para usar em casal?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Não! Uma única assinatura do plano Casal & Família (R$ 29,90/mês ou R$ 24,16/mês no plano anual) libera o Workspace compartilhado para até 5 membros. Você convida seu parceiro(a) por e-mail e cada um acessa com seu próprio login e senha."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Como funciona a visão 'Meu, Seu e Nosso'?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Dentro do mesmo espaço compartilhado, cada lançamento registra automaticamente quem criou (ex: Glauber ou Parceira). Com 1 clique no topo da tela de Transações, vocês filtram o que é gasto conjunto ('Nosso') ou individual de cada um."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "É seguro? Vocês pedem a senha do meu banco?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Totalmente seguro. Nós NUNCA pedimos sua senha bancária. Você pode lançar suas despesas em segundos pelo celular ou importar o extrato OFX do seu banco com 1 clique e deduplicação inteligente."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Posso usar no celular como aplicativo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim! O FinTogether possui tecnologia PWA de última geração: basta abrir no Safari (iPhone) ou Chrome (Android) e tocar em 'Adicionar à Tela de Início' para ter o app completo instalado sem ocupar memória."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Tem fidelidade ou multa de cancelamento?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Nenhuma. Você pode começar grátis no plano Starter ou testar os planos Pro e Casal & Família com garantia incondicional de 7 dias e cancelar quando quiser com 1 clique."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

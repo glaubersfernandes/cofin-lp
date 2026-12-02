@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { buildAppUrl, getAppDomain, trackEvent } from "@/lib/analytics";
 import {
   ArrowRight,
   CheckCircle2,
@@ -17,7 +18,130 @@ import {
   Smartphone,
   Play,
   X,
+  Menu,
 } from "lucide-react";
+
+type BillingCycle = "MONTHLY" | "YEARLY";
+type HeroView = "NOSSO" | "MEUS" | "PARCEIRA";
+
+interface MockTransaction {
+  id: string;
+  initial: string;
+  avatarClass: string;
+  title: string;
+  category: string;
+  author: string;
+  authorClass: string;
+  amount: string;
+}
+
+interface HeroViewData {
+  label: string;
+  balanceLabel: string;
+  balance: string;
+  delta: string;
+  listTitle: string;
+  transactions: MockTransaction[];
+}
+
+const HERO_VIEWS: Record<HeroView, HeroViewData> = {
+  NOSSO: {
+    label: "Nosso",
+    balanceLabel: "Saldo Compartilhado do Mês",
+    balance: "R$ 8.450,00",
+    delta: "Divisão 50/50 ativa",
+    listTitle: "Gastos Compartilhados da Casa",
+    transactions: [
+      {
+        id: "shared-1",
+        initial: "G",
+        avatarClass: "bg-indigo-500/20 text-indigo-300",
+        title: "Supermercado São Luiz",
+        category: "Alimentação",
+        author: "Glauber",
+        authorClass: "text-indigo-300",
+        amount: "- R$ 420,00",
+      },
+      {
+        id: "shared-2",
+        initial: "P",
+        avatarClass: "bg-pink-500/20 text-pink-300",
+        title: "Jantar a Dois",
+        category: "Lazer",
+        author: "Parceira",
+        authorClass: "text-pink-300",
+        amount: "- R$ 180,00",
+      },
+    ],
+  },
+  MEUS: {
+    label: "Meus",
+    balanceLabel: "Saldo Individual (Glauber)",
+    balance: "R$ 4.120,00",
+    delta: "Visão individual",
+    listTitle: "Gastos Individuais de Glauber",
+    transactions: [
+      {
+        id: "meus-1",
+        initial: "G",
+        avatarClass: "bg-indigo-500/20 text-indigo-300",
+        title: "Academia Smart Fit",
+        category: "Saúde",
+        author: "Glauber",
+        authorClass: "text-indigo-300",
+        amount: "- R$ 139,90",
+      },
+      {
+        id: "meus-2",
+        initial: "G",
+        avatarClass: "bg-indigo-500/20 text-indigo-300",
+        title: "Aporte B3 (ITSA4)",
+        category: "Investimentos",
+        author: "Glauber",
+        authorClass: "text-indigo-300",
+        amount: "- R$ 500,00",
+      },
+    ],
+  },
+  PARCEIRA: {
+    label: "Parceira",
+    balanceLabel: "Saldo Individual (Parceira)",
+    balance: "R$ 3.890,00",
+    delta: "Visão individual",
+    listTitle: "Gastos Individuais da Parceira",
+    transactions: [
+      {
+        id: "parceira-1",
+        initial: "P",
+        avatarClass: "bg-pink-500/20 text-pink-300",
+        title: "Curso de Design UX",
+        category: "Educação",
+        author: "Parceira",
+        authorClass: "text-pink-300",
+        amount: "- R$ 249,00",
+      },
+      {
+        id: "parceira-2",
+        initial: "P",
+        avatarClass: "bg-pink-500/20 text-pink-300",
+        title: "Estúdio de Pilates",
+        category: "Bem-estar",
+        author: "Parceira",
+        authorClass: "text-pink-300",
+        amount: "- R$ 310,00",
+      },
+    ],
+  },
+};
+
+const HERO_VIEW_ORDER: HeroView[] = ["NOSSO", "MEUS", "PARCEIRA"];
+
+const NAV_LINKS = [
+  { href: "#comparativo", label: "Por que FinTogether" },
+  { href: "#features", label: "Recursos" },
+  { href: "#pricing", label: "Planos & Preços" },
+  { href: "#faq", label: "Dúvidas" },
+];
 
 const FAQS = [
   {
@@ -43,71 +167,224 @@ const FAQS = [
 ];
 
 export default function LandingPage() {
-  const [billingCycle, setBillingCycle] = useState<"MONTHLY" | "YEARLY">(
-    "YEARLY"
-  );
+  const [billingCycle, setBillingCycle] = useState<BillingCycle>("YEARLY");
+  const [heroView, setHeroView] = useState<HeroView>("NOSSO");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const APP_DOMAIN =
-    import.meta.env.VITE_APP_URL || "https://app.fintogether.com.br";
-  const APP_LOGIN_URL = `${APP_DOMAIN}/login`;
-  const APP_REGISTER_URL = `${APP_DOMAIN}/register`;
+  const appDomain = getAppDomain();
+  const loginUrl = buildAppUrl("/login");
+  const registerUrl = buildAppUrl("/register");
+  const starterUrl = buildAppUrl("/register", {
+    plan: "STARTER",
+    billing: billingCycle,
+  });
+  const proUrl = buildAppUrl("/register", {
+    plan: "PRO",
+    billing: billingCycle,
+  });
+  const familyUrl = buildAppUrl("/register", {
+    plan: "FAMILY",
+    billing: billingCycle,
+  });
+
+  const activeHeroView = HERO_VIEWS[heroView];
+
+  useEffect(() => {
+    if (!isVideoModalOpen) {
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsVideoModalOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isVideoModalOpen]);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) {
+      return;
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isMobileMenuOpen]);
+
+  const handleBillingChange = (cycle: BillingCycle) => {
+    setBillingCycle(cycle);
+    trackEvent("billing_cycle_toggle", { billing: cycle });
+  };
+
+  const handleOpenVideoModal = (location: string) => {
+    setIsVideoModalOpen(true);
+    trackEvent("video_modal_open", { location });
+  };
+
+  const handleHeroViewChange = (view: HeroView) => {
+    setHeroView(view);
+    trackEvent("hero_mockup_view_change", { view });
+  };
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-900 overflow-x-hidden">
       {/* --- HEADER --- */}
-      <header className="fixed top-0 inset-x-0 h-16 bg-white/80 backdrop-blur-lg border-b border-slate-200/70 z-50">
-        <div className="container mx-auto px-4 h-full flex items-center justify-between">
-          <div className="flex items-center gap-2.5 font-extrabold text-xl tracking-tight text-slate-900">
+      <header className="fixed top-0 inset-x-0 bg-white/80 backdrop-blur-lg border-b border-slate-200/70 z-50">
+        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+          <a
+            href="#"
+            className="flex items-center gap-2.5 font-extrabold text-xl tracking-tight text-slate-900"
+          >
             <div className="bg-gradient-to-br from-blue-600 to-indigo-600 h-9 w-9 rounded-xl text-white flex items-center justify-center text-sm font-extrabold shadow-sm">
               FT
             </div>
             <span>FinTogether</span>
-          </div>
+          </a>
 
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-            <a
-              href="#comparativo"
-              className="hover:text-indigo-600 transition-colors"
-            >
-              Por que FinTogether
-            </a>
-            <a
-              href="#features"
-              className="hover:text-indigo-600 transition-colors"
-            >
-              Recursos
-            </a>
-            <a
-              href="#pricing"
-              className="hover:text-indigo-600 transition-colors"
-            >
-              Planos & Preços
-            </a>
-            <a href="#faq" className="hover:text-indigo-600 transition-colors">
-              Dúvidas
-            </a>
+          <nav
+            aria-label="Navegação principal"
+            className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600"
+          >
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="hover:text-indigo-600 transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <Button
+              asChild
               variant="ghost"
               size="sm"
-              className="font-semibold text-slate-700"
-              onClick={() => (window.location.href = APP_LOGIN_URL)}
+              className="hidden sm:inline-flex font-semibold text-slate-700"
             >
-              Entrar
+              <a
+                href={loginUrl}
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    location: "header",
+                    action: "login",
+                  })
+                }
+              >
+                Entrar
+              </a>
             </Button>
             <Button
+              asChild
               size="sm"
               className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-sm"
-              onClick={() => (window.location.href = APP_REGISTER_URL)}
             >
-              Criar Conta Grátis
+              <a
+                href={registerUrl}
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    location: "header",
+                    action: "register",
+                  })
+                }
+              >
+                Criar Conta Grátis
+              </a>
             </Button>
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen((open) => !open)}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-nav"
+              aria-label={isMobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+              className="md:hidden inline-flex items-center justify-center h-9 w-9 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition-colors"
+            >
+              {isMobileMenuOpen ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <Menu className="h-5 w-5" />
+              )}
+            </button>
           </div>
         </div>
+
+        {/* Menu Mobile */}
+        {isMobileMenuOpen && (
+          <nav
+            id="mobile-nav"
+            aria-label="Navegação móvel"
+            className="md:hidden border-t border-slate-200 bg-white/95 backdrop-blur-lg px-4 py-4 space-y-3 shadow-lg"
+          >
+            <div className="flex flex-col space-y-1">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-indigo-600 transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+            <div className="pt-2 border-t border-slate-200 flex flex-col gap-2">
+              <Button
+                asChild
+                variant="outline"
+                className="w-full justify-center font-semibold"
+              >
+                <a
+                  href={loginUrl}
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    trackEvent("cta_click", {
+                      location: "mobile_menu",
+                      action: "login",
+                    });
+                  }}
+                >
+                  Entrar
+                </a>
+              </Button>
+              <Button
+                asChild
+                className="w-full justify-center bg-indigo-600 hover:bg-indigo-700 text-white font-semibold"
+              >
+                <a
+                  href={registerUrl}
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    trackEvent("cta_click", {
+                      location: "mobile_menu",
+                      action: "register",
+                    });
+                  }}
+                >
+                  Criar Conta Grátis
+                </a>
+              </Button>
+            </div>
+          </nav>
+        )}
       </header>
 
       <main>
@@ -120,7 +397,7 @@ export default function LandingPage() {
           <div className="container mx-auto grid lg:grid-cols-12 gap-12 items-center">
             {/* Coluna Esquerda: Copywriting & CTAs */}
             <div className="lg:col-span-7 space-y-7 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs sm:text-sm font-semibold shadow-xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs sm:text-sm font-semibold shadow-sm">
                 <Sparkles className="h-4 w-4 text-indigo-600" />
                 <span>Gestão financeira inteligente para casais</span>
               </div>
@@ -138,18 +415,28 @@ export default function LandingPage() {
 
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-1">
                 <Button
+                  asChild
                   size="lg"
                   className="w-full sm:w-auto h-14 px-8 bg-indigo-600 hover:bg-indigo-700 text-white text-base font-bold rounded-xl shadow-lg shadow-indigo-600/25 transition-all"
-                  onClick={() => (window.location.href = APP_REGISTER_URL)}
                 >
-                  Começar Grátis Agora
-                  <ArrowRight className="ml-2 h-5 w-5" />
+                  <a
+                    href={registerUrl}
+                    onClick={() =>
+                      trackEvent("cta_click", {
+                        location: "hero",
+                        action: "register",
+                      })
+                    }
+                  >
+                    Começar Grátis Agora
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </a>
                 </Button>
                 <Button
                   size="lg"
                   variant="outline"
                   className="w-full sm:w-auto h-14 px-7 text-base font-semibold rounded-xl border-slate-300 bg-white hover:bg-slate-100 text-slate-700 shadow-sm flex items-center justify-center gap-2"
-                  onClick={() => setIsVideoModalOpen(true)}
+                  onClick={() => handleOpenVideoModal("hero")}
                 >
                   <Play className="h-4 w-4 fill-indigo-600 text-indigo-600" />
                   Assistir Vídeo (18s)
@@ -178,7 +465,7 @@ export default function LandingPage() {
 
               <div className="relative bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl text-white space-y-4">
                 {/* Barra de Topo do Workspace */}
-                <div className="flex items-center justify-between border-b border-slate-800 pb-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3.5">
                   <div className="flex items-center gap-2.5">
                     <div className="h-8 w-8 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-xs shadow-inner">
                       FT
@@ -196,14 +483,46 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  {/* Seletor Nosso / Meus / Parceiro - O verdadeiro diferencial */}
-                  <div className="bg-slate-800/90 rounded-lg p-1 flex gap-1 text-xs font-semibold border border-slate-700/60">
-                    <span className="bg-indigo-600 text-white px-2.5 py-1 rounded shadow-xs">
-                      Nosso
-                    </span>
-                    <span className="text-slate-400 px-2.5 py-1">Meus</span>
-                    <span className="text-slate-400 px-2.5 py-1">Parceira</span>
+                  {/* Seletor Interativo Nosso / Meus / Parceira */}
+                  <div
+                    role="group"
+                    aria-label="Filtrar visão financeira do mockup"
+                    className="bg-slate-800/90 rounded-lg p-1 flex gap-1 text-xs font-semibold border border-slate-700/60"
+                  >
+                    {HERO_VIEW_ORDER.map((viewKey) => {
+                      const isActive = heroView === viewKey;
+                      return (
+                        <button
+                          key={viewKey}
+                          type="button"
+                          aria-pressed={isActive}
+                          onClick={() => handleHeroViewChange(viewKey)}
+                          className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
+                            isActive
+                              ? "bg-indigo-600 text-white shadow-sm"
+                              : "text-slate-400 hover:text-white"
+                          }`}
+                        >
+                          {HERO_VIEWS[viewKey].label}
+                        </button>
+                      );
+                    })}
                   </div>
+                </div>
+
+                {/* Resumo de Saldo da Visão Selecionada */}
+                <div className="bg-slate-800/60 border border-slate-700/60 rounded-xl px-4 py-3 flex items-center justify-between">
+                  <div>
+                    <div className="text-[11px] text-slate-400">
+                      {activeHeroView.balanceLabel}
+                    </div>
+                    <div className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                      {activeHeroView.balance}
+                    </div>
+                  </div>
+                  <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                    {activeHeroView.delta}
+                  </span>
                 </div>
 
                 {/* Meta Compartilhada do Casal */}
@@ -219,62 +538,59 @@ export default function LandingPage() {
                     <div className="h-full w-[76%] bg-gradient-to-r from-blue-500 to-indigo-400 rounded-full" />
                   </div>
                   <div className="flex justify-between text-[11px] text-slate-300">
-                    <span>Acumulado: <strong>R$ 22.800,00</strong></span>
-                    <span>Alvo: <strong>R$ 30.000,00</strong></span>
+                    <span>
+                      Acumulado: <strong>R$ 22.800,00</strong>
+                    </span>
+                    <span>
+                      Alvo: <strong>R$ 30.000,00</strong>
+                    </span>
                   </div>
                 </div>
 
                 {/* Divisão com Autoria: Quem gastou o quê */}
                 <div className="space-y-2">
                   <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider flex items-center justify-between">
-                    <span>Gastos Compartilhados da Casa</span>
-                    <span className="text-[10px] text-indigo-400 font-normal">Tempo Real</span>
-                  </div>
-
-                  <div className="bg-slate-800/70 border border-slate-700/50 rounded-xl p-3 flex items-center justify-between text-xs sm:text-sm">
-                    <div className="flex items-center gap-2.5">
-                      <div className="h-7 w-7 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center font-bold text-[11px]">
-                        G
-                      </div>
-                      <div>
-                        <div className="font-semibold text-white">
-                          Supermercado São Luiz
-                        </div>
-                        <div className="text-[11px] text-slate-400">
-                          Alimentação • Lançado por <span className="text-indigo-300 font-medium">Glauber</span>
-                        </div>
-                      </div>
-                    </div>
-                    <span className="font-bold text-rose-400 text-sm">
-                      - R$ 420,00
+                    <span>{activeHeroView.listTitle}</span>
+                    <span className="text-[10px] text-indigo-400 font-normal">
+                      Tempo Real
                     </span>
                   </div>
 
-                  <div className="bg-slate-800/70 border border-slate-700/50 rounded-xl p-3 flex items-center justify-between text-xs sm:text-sm">
-                    <div className="flex items-center gap-2.5">
-                      <div className="h-7 w-7 rounded-full bg-pink-500/20 text-pink-300 flex items-center justify-center font-bold text-[11px]">
-                        P
-                      </div>
-                      <div>
-                        <div className="font-semibold text-white">
-                          Jantar a Dois
+                  {activeHeroView.transactions.map((tx) => (
+                    <div
+                      key={tx.id}
+                      className="bg-slate-800/70 border border-slate-700/50 rounded-xl p-3 flex items-center justify-between text-xs sm:text-sm"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <div
+                          className={`h-7 w-7 rounded-full flex items-center justify-center font-bold text-[11px] ${tx.avatarClass}`}
+                        >
+                          {tx.initial}
                         </div>
-                        <div className="text-[11px] text-slate-400">
-                          Lazer • Lançado por <span className="text-pink-300 font-medium">Parceira</span>
+                        <div>
+                          <div className="font-semibold text-white">
+                            {tx.title}
+                          </div>
+                          <div className="text-[11px] text-slate-400">
+                            {tx.category} • Lançado por{" "}
+                            <span className={`font-medium ${tx.authorClass}`}>
+                              {tx.author}
+                            </span>
+                          </div>
                         </div>
                       </div>
+                      <span className="font-bold text-rose-400 text-sm">
+                        {tx.amount}
+                      </span>
                     </div>
-                    <span className="font-bold text-rose-400 text-sm">
-                      - R$ 180,00
-                    </span>
-                  </div>
+                  ))}
                 </div>
 
                 {/* Footer do Card com benefício direto e trigger do vídeo */}
                 <div className="pt-2 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-800/80">
                   <button
                     type="button"
-                    onClick={() => setIsVideoModalOpen(true)}
+                    onClick={() => handleOpenVideoModal("hero_mockup")}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 hover:text-white border border-indigo-500/40 font-semibold text-xs transition-colors cursor-pointer"
                   >
                     <Play className="h-3 w-3 fill-current" />
@@ -291,7 +607,10 @@ export default function LandingPage() {
         </section>
 
         {/* --- COMPARATIVO: O JEITO ANTIGO VS FINTOGETHER --- */}
-        <section id="comparativo" className="py-20 bg-white border-y border-slate-200">
+        <section
+          id="comparativo"
+          className="scroll-mt-20 py-20 bg-white border-y border-slate-200"
+        >
           <div className="container mx-auto px-4 max-w-5xl">
             <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
               <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
@@ -384,7 +703,7 @@ export default function LandingPage() {
         </section>
 
         {/* --- FEATURES BENTO GRID --- */}
-        <section id="features" className="py-24 bg-slate-50">
+        <section id="features" className="scroll-mt-20 py-24 bg-slate-50">
           <div className="container mx-auto px-4">
             <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
               <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
@@ -420,7 +739,7 @@ export default function LandingPage() {
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
                   Fechamento automático por dia de corte, controle de limite
-                  comprometido, acompanhamento de parcelas (`3/10 pagas`) e
+                  comprometido, acompanhamento de parcelas (3/10 pagas) e
                   pagamento de fatura em 1 clique.
                 </p>
               </div>
@@ -481,7 +800,10 @@ export default function LandingPage() {
         </section>
 
         {/* --- PRICING SECTION --- */}
-        <section id="pricing" className="py-24 bg-white border-t border-slate-200">
+        <section
+          id="pricing"
+          className="scroll-mt-20 py-24 bg-white border-t border-slate-200"
+        >
           <div className="container mx-auto px-4 max-w-6xl">
             <div className="text-center max-w-3xl mx-auto mb-10 space-y-4">
               <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
@@ -494,10 +816,15 @@ export default function LandingPage() {
 
               {/* Toggle Mensal / Anual */}
               <div className="pt-2 flex justify-center">
-                <div className="bg-slate-100 p-1.5 rounded-full inline-flex items-center gap-1 border border-slate-200">
+                <div
+                  role="group"
+                  aria-label="Periodicidade da cobrança"
+                  className="bg-slate-100 p-1.5 rounded-full inline-flex items-center gap-1 border border-slate-200"
+                >
                   <button
                     type="button"
-                    onClick={() => setBillingCycle("MONTHLY")}
+                    aria-pressed={billingCycle === "MONTHLY"}
+                    onClick={() => handleBillingChange("MONTHLY")}
                     className={`px-5 py-2 rounded-full text-xs font-bold transition-all ${
                       billingCycle === "MONTHLY"
                         ? "bg-white text-slate-900 shadow-sm"
@@ -508,7 +835,8 @@ export default function LandingPage() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setBillingCycle("YEARLY")}
+                    aria-pressed={billingCycle === "YEARLY"}
+                    onClick={() => handleBillingChange("YEARLY")}
                     className={`px-5 py-2 rounded-full text-xs font-bold transition-all flex items-center gap-2 ${
                       billingCycle === "YEARLY"
                         ? "bg-white text-slate-900 shadow-sm"
@@ -567,11 +895,22 @@ export default function LandingPage() {
                 </div>
 
                 <Button
+                  asChild
                   variant="outline"
                   className="w-full mt-8 h-12 rounded-xl font-semibold"
-                  onClick={() => (window.location.href = APP_REGISTER_URL)}
                 >
-                  Criar Conta Grátis
+                  <a
+                    href={starterUrl}
+                    onClick={() =>
+                      trackEvent("cta_click", {
+                        location: "pricing",
+                        plan: "STARTER",
+                        billing: billingCycle,
+                      })
+                    }
+                  >
+                    Criar Conta Grátis
+                  </a>
                 </Button>
               </div>
 
@@ -631,10 +970,21 @@ export default function LandingPage() {
                 </div>
 
                 <Button
+                  asChild
                   className="w-full mt-8 h-12 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold"
-                  onClick={() => (window.location.href = APP_REGISTER_URL)}
                 >
-                  Testar 7 Dias Grátis
+                  <a
+                    href={proUrl}
+                    onClick={() =>
+                      trackEvent("cta_click", {
+                        location: "pricing",
+                        plan: "PRO",
+                        billing: billingCycle,
+                      })
+                    }
+                  >
+                    Testar 7 Dias Grátis
+                  </a>
                 </Button>
               </div>
 
@@ -701,10 +1051,21 @@ export default function LandingPage() {
                 </div>
 
                 <Button
+                  asChild
                   className="w-full mt-8 h-12 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-md shadow-indigo-600/20"
-                  onClick={() => (window.location.href = APP_REGISTER_URL)}
                 >
-                  Começar no Modo Casal
+                  <a
+                    href={familyUrl}
+                    onClick={() =>
+                      trackEvent("cta_click", {
+                        location: "pricing",
+                        plan: "FAMILY",
+                        billing: billingCycle,
+                      })
+                    }
+                  >
+                    Começar no Modo Casal
+                  </a>
                 </Button>
               </div>
             </div>
@@ -723,7 +1084,10 @@ export default function LandingPage() {
         </section>
 
         {/* --- FAQ SECTION --- */}
-        <section id="faq" className="py-20 bg-slate-50 border-t border-slate-200">
+        <section
+          id="faq"
+          className="scroll-mt-20 py-20 bg-slate-50 border-t border-slate-200"
+        >
           <div className="container mx-auto px-4 max-w-3xl">
             <div className="text-center mb-12 space-y-3">
               <h2 className="text-3xl font-extrabold text-slate-900">
@@ -737,25 +1101,35 @@ export default function LandingPage() {
             <div className="space-y-3">
               {FAQS.map((item, idx) => {
                 const isOpen = openFaq === idx;
+                const buttonId = `faq-button-${idx}`;
+                const panelId = `faq-panel-${idx}`;
                 return (
                   <div
                     key={idx}
                     className="bg-white border border-slate-200 rounded-2xl overflow-hidden"
                   >
                     <button
+                      id={buttonId}
                       type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
                       className="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-slate-900 hover:bg-slate-50 transition-colors"
                     >
                       <span>{item.q}</span>
                       <ChevronDown
-                        className={`h-5 w-5 text-slate-400 transition-transform ${
+                        className={`h-5 w-5 text-slate-400 shrink-0 transition-transform ${
                           isOpen ? "rotate-180" : ""
                         }`}
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                      <div
+                        id={panelId}
+                        role="region"
+                        aria-labelledby={buttonId}
+                        className="px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3"
+                      >
                         {item.a}
                       </div>
                     )}
@@ -777,12 +1151,22 @@ export default function LandingPage() {
               constrói o futuro ao seu lado.
             </p>
             <Button
-              onClick={() => (window.location.href = APP_REGISTER_URL)}
+              asChild
               size="lg"
               className="h-14 px-10 bg-indigo-600 hover:bg-indigo-500 text-white text-lg font-bold rounded-full shadow-lg"
             >
-              Criar Minha Conta Grátis
-              <ArrowRight className="ml-2 h-5 w-5" />
+              <a
+                href={registerUrl}
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    location: "final_cta",
+                    action: "register",
+                  })
+                }
+              >
+                Criar Minha Conta Grátis
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </a>
             </Button>
           </div>
         </section>
@@ -800,7 +1184,7 @@ export default function LandingPage() {
 
           <div className="flex gap-6">
             <a
-              href={`${APP_DOMAIN}/terms`}
+              href={`${appDomain}/terms`}
               className="hover:text-white transition-colors"
               target="_blank"
               rel="noopener noreferrer"
@@ -808,7 +1192,7 @@ export default function LandingPage() {
               Termos de Uso
             </a>
             <a
-              href={`${APP_DOMAIN}/privacy`}
+              href={`${appDomain}/privacy`}
               className="hover:text-white transition-colors"
               target="_blank"
               rel="noopener noreferrer"
@@ -826,7 +1210,17 @@ export default function LandingPage() {
 
       {/* --- MODAL DE VÍDEO DEMONSTRAÇÃO --- */}
       {isVideoModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="video-modal-title"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              setIsVideoModalOpen(false);
+            }
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200"
+        >
           <div className="relative w-full max-w-4xl bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2.5">
@@ -834,7 +1228,10 @@ export default function LandingPage() {
                   FT
                 </div>
                 <div>
-                  <h3 className="text-sm sm:text-base font-bold text-white">
+                  <h3
+                    id="video-modal-title"
+                    className="text-sm sm:text-base font-bold text-white"
+                  >
                     FinTogether em Ação (18s)
                   </h3>
                   <p className="text-xs text-slate-400">
@@ -844,6 +1241,7 @@ export default function LandingPage() {
               </div>
               <button
                 type="button"
+                aria-label="Fechar vídeo"
                 onClick={() => setIsVideoModalOpen(false)}
                 className="h-8 w-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
               >
@@ -857,6 +1255,7 @@ export default function LandingPage() {
                 poster="/brag.jpg"
                 controls
                 autoPlay
+                playsInline
                 className="w-full h-full object-cover"
               />
             </div>
@@ -866,11 +1265,21 @@ export default function LandingPage() {
                 Pronto para eliminar as planilhas da sua vida a dois?
               </span>
               <Button
+                asChild
                 className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl"
-                onClick={() => (window.location.href = APP_REGISTER_URL)}
               >
-                Criar Conta Grátis Agora
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <a
+                  href={registerUrl}
+                  onClick={() =>
+                    trackEvent("cta_click", {
+                      location: "video_modal",
+                      action: "register",
+                    })
+                  }
+                >
+                  Criar Conta Grátis Agora
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </a>
               </Button>
             </div>
           </div>
