@@ -26,7 +26,86 @@ declare global {
   }
 }
 
+export type LpMetricEventType = "PAGE_VIEW" | "CTA_CLICK";
+
 let initialized = false;
+let lastTrackedPageViewPath: string | null = null;
+
+function getApiBaseUrl(): string {
+  const configured = import.meta.env.VITE_API_URL?.trim();
+  return (configured || "https://api.fintogether.com.br").replace(/\/+$/, "");
+}
+
+function getUtmSource(): string {
+  try {
+    if (typeof window === "undefined" || !window.location.search) {
+      return "direct";
+    }
+    const params = new URLSearchParams(window.location.search);
+    const utm = params.get("utm_source")?.trim();
+    return utm ? utm.toLowerCase().slice(0, 64) : "direct";
+  } catch {
+    return "direct";
+  }
+}
+
+function resolveMetricPath(path?: string): string {
+  const raw =
+    path?.trim() ||
+    (typeof window !== "undefined" ? window.location.pathname : "") ||
+    "/";
+  const normalized = raw.startsWith("/") ? raw : `/${raw}`;
+  return normalized.slice(0, 120);
+}
+
+export function sendLpMetric(
+  eventType: LpMetricEventType,
+  path?: string
+): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  try {
+    const resolvedPath = resolveMetricPath(path);
+    if (eventType === "PAGE_VIEW") {
+      if (lastTrackedPageViewPath === resolvedPath) {
+        return;
+      }
+      lastTrackedPageViewPath = resolvedPath;
+    }
+
+    const endpoint = `${getApiBaseUrl()}/public/metrics/lp`;
+    const payload = JSON.stringify({
+      eventType,
+      path: resolvedPath,
+      utmSource: getUtmSource(),
+    });
+
+    if (
+      typeof navigator !== "undefined" &&
+      typeof navigator.sendBeacon === "function"
+    ) {
+      const blob = new Blob([payload], { type: "application/json" });
+      if (navigator.sendBeacon(endpoint, blob)) {
+        return;
+      }
+    }
+
+    if (typeof fetch === "function") {
+      void fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        keepalive: true,
+      }).catch(() => {
+        // Silencia falhas de rede/API indisponível
+      });
+    }
+  } catch {
+    // Falha silenciosa intencional
+  }
+}
 
 function loadExternalScript(src: string, id: string): void {
   if (typeof document === "undefined" || document.getElementById(id)) {
@@ -110,6 +189,8 @@ export function initAnalytics(): void {
   if (clarityId) {
     initClarity(clarityId);
   }
+
+  sendLpMetric("PAGE_VIEW");
 }
 
 export function trackEvent(name: string, params?: EventParams): void {
@@ -134,6 +215,13 @@ export function trackEvent(name: string, params?: EventParams): void {
   }
   if (typeof window.clarity === "function") {
     window.clarity("event", name);
+  }
+
+  if (name === "seo_page_view") {
+    const pagePath = typeof params?.page === "string" ? params.page : undefined;
+    sendLpMetric("PAGE_VIEW", pagePath);
+  } else if (name === "cta_click") {
+    sendLpMetric("CTA_CLICK");
   }
 }
 
