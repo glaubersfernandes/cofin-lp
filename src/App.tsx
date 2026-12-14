@@ -1338,58 +1338,215 @@ export default function LandingPage() {
       </main>
 
       {/* --- FOOTER --- */}
-      <footer className="bg-slate-950 py-12 text-slate-400 text-sm">
-        <div className="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2 font-bold text-white">
-            <div className="bg-indigo-600 h-6 w-6 rounded-md text-white flex items-center justify-center text-xs font-extrabold">
-              FT
+      <footer className="bg-slate-950 border-t border-slate-800/80 text-slate-400 text-sm">
+        <div className="container mx-auto px-4 max-w-6xl py-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+            {/* Coluna 1: Marca e Posicionamento */}
+            <div className="lg:col-span-4 space-y-4">
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo("/");
+                }}
+                className="inline-flex items-center gap-2.5 font-extrabold text-lg text-white"
+              >
+                <div className="bg-indigo-600 h-8 w-8 rounded-lg text-white flex items-center justify-center text-xs font-extrabold shadow-sm shadow-indigo-600/30">
+                  FT
+                </div>
+                <span>FinTogether</span>
+              </a>
+              <p className="text-slate-400 leading-relaxed max-w-sm">
+                Gestão financeira compartilhada para casais e famílias. Clareza
+                total do seu dinheiro com a visão{" "}
+                <span className="text-slate-200 font-medium">
+                  Meu, Seu e Nosso
+                </span>{" "}
+                em tempo real.
+              </p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 border border-slate-800 px-3 py-1 text-xs text-slate-300">
+                  <Lock className="h-3 w-3 text-indigo-400" /> Sem senha
+                  bancária
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 border border-slate-800 px-3 py-1 text-xs text-slate-300">
+                  <ShieldCheck className="h-3 w-3 text-emerald-400" /> LGPD &
+                  Stripe
+                </span>
+              </div>
             </div>
-            <span>FinTogether</span>
+
+            {/* Coluna 2: Produto */}
+            <div className="lg:col-span-2 space-y-3">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+                Produto
+              </h3>
+              <ul className="space-y-2.5">
+                <li>
+                  <a
+                    href="#comparativo"
+                    className="hover:text-white transition-colors"
+                  >
+                    Por que FinTogether
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#features"
+                    className="hover:text-white transition-colors"
+                  >
+                    Recursos
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#pricing"
+                    className="hover:text-white transition-colors"
+                  >
+                    Planos & Preços
+                  </a>
+                </li>
+                <li>
+                  <a href="#faq" className="hover:text-white transition-colors">
+                    Dúvidas Frequentes
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={loginUrl}
+                    onClick={() =>
+                      trackEvent("cta_click", {
+                        location: "footer",
+                        action: "login",
+                      })
+                    }
+                    className="hover:text-white transition-colors"
+                  >
+                    Entrar na Conta
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Coluna 3: Guias & Soluções */}
+            <div className="lg:col-span-3 space-y-3">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+                Guias & Soluções
+              </h3>
+              <ul className="space-y-2.5">
+                <li>
+                  <a
+                    href="/controle-financeiro-casal"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo("/controle-financeiro-casal");
+                    }}
+                    className="hover:text-white transition-colors"
+                  >
+                    Controle Financeiro para Casal
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/conta-conjunta-online"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo("/conta-conjunta-online");
+                    }}
+                    className="hover:text-white transition-colors"
+                  >
+                    Conta Conjunta Online
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={starterUrl}
+                    onClick={() =>
+                      trackEvent("cta_click", {
+                        location: "footer",
+                        plan: "STARTER",
+                      })
+                    }
+                    className="hover:text-white transition-colors"
+                  >
+                    Começar Grátis (Starter)
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={familyUrl}
+                    onClick={() =>
+                      trackEvent("cta_click", {
+                        location: "footer",
+                        plan: "FAMILY",
+                        billing: billingCycle,
+                      })
+                    }
+                    className="hover:text-white transition-colors text-indigo-300 hover:text-indigo-200 font-medium"
+                  >
+                    Plano Casal & Família →
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Coluna 4: Legal & Contato */}
+            <div className="lg:col-span-3 space-y-3">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+                Legal & Suporte
+              </h3>
+              <ul className="space-y-2.5">
+                <li>
+                  <a
+                    href={`${appDomain}/terms`}
+                    className="hover:text-white transition-colors"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Termos de Uso
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`${appDomain}/privacy`}
+                    className="hover:text-white transition-colors"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Política de Privacidade
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="mailto:contato@fintogether.com.br"
+                    className="hover:text-white transition-colors"
+                  >
+                    contato@fintogether.com.br
+                  </a>
+                </li>
+                <li className="text-xs text-slate-500 pt-1">
+                  Garantia incondicional de 7 dias • Cancelamento online em 1
+                  clique.
+                </li>
+              </ul>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6">
-            <a
-              href="/controle-financeiro-casal"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateTo("/controle-financeiro-casal");
-              }}
-              className="hover:text-white transition-colors"
-            >
-              Controle Financeiro para Casal
-            </a>
-            <a
-              href="/conta-conjunta-online"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateTo("/conta-conjunta-online");
-              }}
-              className="hover:text-white transition-colors"
-            >
-              Conta Conjunta Online
-            </a>
-            <a
-              href={`${appDomain}/terms`}
-              className="hover:text-white transition-colors"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Termos de Uso
-            </a>
-            <a
-              href={`${appDomain}/privacy`}
-              className="hover:text-white transition-colors"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Política de Privacidade
-            </a>
+          {/* Barra Inferior */}
+          <div className="mt-12 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p>
+              © {new Date().getFullYear()} FinTogether (G3S Tecnologia). Todos
+              os direitos reservados.
+            </p>
+            <div className="flex items-center gap-4">
+              <span className="inline-flex items-center gap-1.5 text-slate-400">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                Serviços operacionais
+              </span>
+              <span>•</span>
+              <span>Pagamentos via Stripe</span>
+            </div>
           </div>
-
-          <p>
-            © {new Date().getFullYear()} FinTogether (G3S Tecnologia). Todos os
-            direitos reservados.
-          </p>
         </div>
       </footer>
 
