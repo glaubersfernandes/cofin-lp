@@ -1,0 +1,288 @@
+import { useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { buildAppUrl, getAppDomain, trackEvent } from "@/lib/analytics";
+import { SEO_PAGES, type SeoPageSlug } from "@/pages/seoPagesData";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  CreditCard,
+  Lock,
+  ShieldCheck,
+  Target,
+  Users2,
+} from "lucide-react";
+
+interface SeoGuidePageProps {
+  slug: SeoPageSlug;
+  onNavigate: (path: string) => void;
+}
+
+export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
+  const page = SEO_PAGES[slug];
+  const appDomain = getAppDomain();
+  const registerUrl = buildAppUrl("/register", {
+    plan: page.ctaPlan,
+    billing: "YEARLY",
+  });
+  const starterUrl = buildAppUrl("/register", {
+    plan: "STARTER",
+  });
+
+  useEffect(() => {
+    document.title = page.metaTitle;
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (descMeta) {
+      descMeta.setAttribute("content", page.metaDescription);
+    }
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute("href", `https://fintogether.com.br${page.slug}`);
+    }
+    trackEvent("seo_page_view", { page: page.slug });
+  }, [page]);
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-900">
+      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-lg border-b border-slate-200/80">
+        <div className="container mx-auto px-4 h-16 flex items-center justify-between max-w-5xl">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate("/");
+            }}
+            className="flex items-center gap-2.5 font-extrabold text-lg text-slate-900"
+          >
+            <div className="bg-indigo-600 text-white h-8 w-8 rounded-lg flex items-center justify-center text-xs font-extrabold">
+              FT
+            </div>
+            <span>FinTogether</span>
+          </a>
+
+          <div className="flex items-center gap-3">
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/");
+              }}
+              className="text-sm font-medium text-slate-600 hover:text-indigo-600 hidden sm:inline-flex items-center gap-1"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Voltar à página inicial
+            </a>
+            <Button
+              asChild
+              size="sm"
+              className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold"
+            >
+              <a
+                href={starterUrl}
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    location: `seo_header:${page.slug}`,
+                    plan: "STARTER",
+                  })
+                }
+              >
+                Começar Grátis
+              </a>
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      <main className="container mx-auto px-4 py-14 max-w-4xl space-y-14">
+        <section className="space-y-6">
+          <span className="inline-flex items-center gap-2 rounded-full bg-indigo-50 border border-indigo-200 px-3.5 py-1 text-xs font-bold text-indigo-700">
+            <Users2 className="h-3.5 w-3.5" />
+            {page.badge}
+          </span>
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+            {page.title}
+          </h1>
+          <p className="text-lg text-slate-600 leading-relaxed">
+            {page.subtitle}
+          </p>
+
+          <div className="grid sm:grid-cols-2 gap-3 pt-2">
+            {page.highlights.map((item) => (
+              <div
+                key={item}
+                className="flex items-start gap-2.5 bg-white border border-slate-200 rounded-xl p-4 text-sm text-slate-700"
+              >
+                <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <Button
+              asChild
+              size="lg"
+              className="h-12 px-7 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold"
+            >
+              <a
+                href={registerUrl}
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    location: `seo_hero:${page.slug}`,
+                    plan: page.ctaPlan,
+                    billing: "YEARLY",
+                  })
+                }
+              >
+                Começar no Modo Casal
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </a>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="h-12 px-6 rounded-xl font-semibold"
+            >
+              <a
+                href={starterUrl}
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    location: `seo_hero_free:${page.slug}`,
+                    plan: "STARTER",
+                  })
+                }
+              >
+                Testar Grátis (Starter)
+              </a>
+            </Button>
+          </div>
+        </section>
+
+        <section className="grid gap-6">
+          {page.sections.map((section) => (
+            <article
+              key={section.title}
+              className="bg-white border border-slate-200 rounded-2xl p-7 shadow-sm space-y-3"
+            >
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+                {section.title}
+              </h2>
+              <p className="text-slate-600 leading-relaxed">{section.body}</p>
+            </article>
+          ))}
+        </section>
+
+        <section className="grid sm:grid-cols-3 gap-4">
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-2">
+            <Lock className="h-5 w-5 text-indigo-600" />
+            <h3 className="font-bold text-slate-900">Sem senha bancária</h3>
+            <p className="text-xs text-slate-600">
+              Privacidade total com lançamento rápido ou importação OFX oficial.
+            </p>
+          </div>
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-2">
+            <CreditCard className="h-5 w-5 text-indigo-600" />
+            <h3 className="font-bold text-slate-900">Cartões e parcelas</h3>
+            <p className="text-xs text-slate-600">
+              Acompanhe faturas, limites e compras parceladas antes do fechamento.
+            </p>
+          </div>
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-2">
+            <Target className="h-5 w-5 text-indigo-600" />
+            <h3 className="font-bold text-slate-900">Metas compartilhadas</h3>
+            <p className="text-xs text-slate-600">
+              Viagem, reserva de emergência ou imóvel com progresso em tempo real.
+            </p>
+          </div>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="text-2xl font-extrabold text-slate-900">
+            Dúvidas frequentes
+          </h2>
+          <div className="space-y-3">
+            {page.faqs.map((faq) => (
+              <div
+                key={faq.q}
+                className="bg-white border border-slate-200 rounded-2xl p-6 space-y-2"
+              >
+                <h3 className="font-bold text-slate-900">{faq.q}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="bg-slate-900 text-white rounded-3xl p-8 sm:p-10 text-center space-y-5">
+          <h2 className="text-2xl sm:text-3xl font-extrabold">
+            {page.ctaTitle}
+          </h2>
+          <p className="text-slate-300 max-w-xl mx-auto">{page.ctaSubtitle}</p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+            <Button
+              asChild
+              size="lg"
+              className="h-12 px-8 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold"
+            >
+              <a
+                href={registerUrl}
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    location: `seo_bottom_cta:${page.slug}`,
+                    plan: page.ctaPlan,
+                    billing: "YEARLY",
+                  })
+                }
+              >
+                Criar Conta Grátis Agora
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </a>
+            </Button>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400 pt-2">
+            <span className="inline-flex items-center gap-1">
+              <ShieldCheck className="h-4 w-4 text-emerald-400" /> Pagamento
+              seguro via Stripe
+            </span>
+            <span>•</span>
+            <span>Garantia de 7 dias</span>
+            <span>•</span>
+            <span>Cancele em 1 clique</span>
+          </div>
+        </section>
+
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-2 text-sm">
+          <a
+            href={page.relatedSlug}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(page.relatedSlug);
+            }}
+            className="font-semibold text-indigo-600 hover:text-indigo-700"
+          >
+            {page.relatedLabel} →
+          </a>
+          <div className="flex gap-5 text-slate-500">
+            <a
+              href={`${appDomain}/terms`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-slate-900"
+            >
+              Termos de Uso
+            </a>
+            <a
+              href={`${appDomain}/privacy`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-slate-900"
+            >
+              Privacidade
+            </a>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}

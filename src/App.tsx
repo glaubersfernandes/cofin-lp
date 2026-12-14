@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { buildAppUrl, getAppDomain, trackEvent } from "@/lib/analytics";
+import { SeoGuidePage } from "@/pages/SeoGuidePage";
+import { isSeoPageSlug } from "@/pages/seoPagesData";
 import {
   ArrowRight,
   CheckCircle2,
@@ -19,6 +21,7 @@ import {
   Play,
   X,
   Menu,
+  Lock,
 } from "lucide-react";
 
 type BillingCycle = "MONTHLY" | "YEARLY";
@@ -54,21 +57,21 @@ const HERO_VIEWS: Record<HeroView, HeroViewData> = {
     transactions: [
       {
         id: "shared-1",
-        initial: "G",
+        initial: "L",
         avatarClass: "bg-indigo-500/20 text-indigo-300",
         title: "Supermercado São Luiz",
         category: "Alimentação",
-        author: "Glauber",
+        author: "Lucas",
         authorClass: "text-indigo-300",
         amount: "- R$ 420,00",
       },
       {
         id: "shared-2",
-        initial: "P",
+        initial: "M",
         avatarClass: "bg-pink-500/20 text-pink-300",
         title: "Jantar a Dois",
         category: "Lazer",
-        author: "Parceira",
+        author: "Marina",
         authorClass: "text-pink-300",
         amount: "- R$ 180,00",
       },
@@ -76,57 +79,57 @@ const HERO_VIEWS: Record<HeroView, HeroViewData> = {
   },
   MEUS: {
     label: "Meus",
-    balanceLabel: "Saldo Individual (Glauber)",
+    balanceLabel: "Saldo Individual (Lucas)",
     balance: "R$ 4.120,00",
     delta: "Visão individual",
-    listTitle: "Gastos Individuais de Glauber",
+    listTitle: "Gastos Individuais de Lucas",
     transactions: [
       {
         id: "meus-1",
-        initial: "G",
+        initial: "L",
         avatarClass: "bg-indigo-500/20 text-indigo-300",
         title: "Academia Smart Fit",
         category: "Saúde",
-        author: "Glauber",
+        author: "Lucas",
         authorClass: "text-indigo-300",
         amount: "- R$ 139,90",
       },
       {
         id: "meus-2",
-        initial: "G",
+        initial: "L",
         avatarClass: "bg-indigo-500/20 text-indigo-300",
         title: "Aporte B3 (ITSA4)",
         category: "Investimentos",
-        author: "Glauber",
+        author: "Lucas",
         authorClass: "text-indigo-300",
         amount: "- R$ 500,00",
       },
     ],
   },
   PARCEIRA: {
-    label: "Parceira",
-    balanceLabel: "Saldo Individual (Parceira)",
+    label: "Marina",
+    balanceLabel: "Saldo Individual (Marina)",
     balance: "R$ 3.890,00",
     delta: "Visão individual",
-    listTitle: "Gastos Individuais da Parceira",
+    listTitle: "Gastos Individuais de Marina",
     transactions: [
       {
         id: "parceira-1",
-        initial: "P",
+        initial: "M",
         avatarClass: "bg-pink-500/20 text-pink-300",
         title: "Curso de Design UX",
         category: "Educação",
-        author: "Parceira",
+        author: "Marina",
         authorClass: "text-pink-300",
         amount: "- R$ 249,00",
       },
       {
         id: "parceira-2",
-        initial: "P",
+        initial: "M",
         avatarClass: "bg-pink-500/20 text-pink-300",
         title: "Estúdio de Pilates",
         category: "Bem-estar",
-        author: "Parceira",
+        author: "Marina",
         authorClass: "text-pink-300",
         amount: "- R$ 310,00",
       },
@@ -150,7 +153,7 @@ const FAQS = [
   },
   {
     q: "Como funciona a visão 'Meu, Seu e Nosso'?",
-    a: "Dentro do mesmo espaço compartilhado, cada lançamento registra automaticamente quem criou (ex: Glauber ou Parceira). Com 1 clique no topo da tela de Transações, vocês filtram o que é gasto conjunto ('Nosso') ou individual de cada um.",
+    a: "Dentro do mesmo espaço compartilhado, cada lançamento registra automaticamente quem criou (ex: Lucas ou Marina). Com 1 clique no topo do Dashboard e da tela de Transações, vocês filtram o que é gasto conjunto ('Nosso') ou individual de cada um.",
   },
   {
     q: "É seguro? Vocês pedem a senha do meu banco?",
@@ -167,11 +170,51 @@ const FAQS = [
 ];
 
 export default function LandingPage() {
+  const [pathname, setPathname] = useState<string>(() =>
+    typeof window !== "undefined"
+      ? window.location.pathname.replace(/\/+$/, "") || "/"
+      : "/"
+  );
   const [billingCycle, setBillingCycle] = useState<BillingCycle>("YEARLY");
   const [heroView, setHeroView] = useState<HeroView>("NOSSO");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setPathname(window.location.pathname.replace(/\/+$/, "") || "/");
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  useEffect(() => {
+    if (pathname === "/") {
+      document.title =
+        "FinTogether | Gestão Financeira Pessoal e para Casais";
+      const descMeta = document.querySelector('meta[name="description"]');
+      if (descMeta) {
+        descMeta.setAttribute(
+          "content",
+          "Organize a vida financeira a dois ou individualmente em um só lugar. Visão Meu, Seu e Nosso, faturas de cartão, metas do casal, OFX e investimentos B3/Cripto em tempo real."
+        );
+      }
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) {
+        canonical.setAttribute("href", "https://fintogether.com.br/");
+      }
+    }
+  }, [pathname]);
+
+  const navigateTo = (path: string) => {
+    const normalized = path.replace(/\/+$/, "") || "/";
+    if (window.location.pathname !== normalized) {
+      window.history.pushState({}, "", normalized);
+    }
+    setPathname(normalized);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const appDomain = getAppDomain();
   const loginUrl = buildAppUrl("/login");
@@ -243,6 +286,10 @@ export default function LandingPage() {
     setHeroView(view);
     trackEvent("hero_mockup_view_change", { view });
   };
+
+  if (isSeoPageSlug(pathname)) {
+    return <SeoGuidePage slug={pathname} onNavigate={navigateTo} />;
+  }
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-900 overflow-x-hidden">
@@ -799,6 +846,118 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* --- TRUST & REAL-WORLD SCENARIOS SECTION --- */}
+        <section
+          id="confianca"
+          className="scroll-mt-20 py-20 bg-white border-t border-slate-200"
+        >
+          <div className="container mx-auto px-4 max-w-6xl space-y-12">
+            <div className="text-center max-w-3xl mx-auto space-y-3">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+                <ShieldCheck className="h-3.5 w-3.5" /> Feito para a rotina real
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
+                Clareza financeira do primeiro mês ao longo prazo
+              </h2>
+              <p className="text-slate-600 text-lg">
+                Veja como diferentes perfis de casais e investidores usam o
+                FinTogether no dia a dia.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-6">
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-7 space-y-3">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-600">
+                  Casais que dividem a casa
+                </span>
+                <h3 className="text-lg font-bold text-slate-900">
+                  Fim do &ldquo;quanto eu te devo esse mês?&rdquo;
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Aluguel, supermercado e contas fixas ficam no Workspace do
+                  Casal com autoria automática, enquanto cada um mantém seu
+                  Workspace Pessoal privado.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-7 space-y-3">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-600">
+                  Quem tem vários cartões e parcelas
+                </span>
+                <h3 className="text-lg font-bold text-slate-900">
+                  Previsibilidade antes da fatura fechar
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Acompanhe faturas em aberto, limite disponível e todas as
+                  parcelas futuras (ex.: 4/12 pagas) com alertas por e-mail no
+                  dia do vencimento.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-7 space-y-3">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-blue-600">
+                  Quem constrói patrimônio
+                </span>
+                <h3 className="text-lg font-bold text-slate-900">
+                  Metas do casal + Carteira B3 e Cripto
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Combine reserva para viagem ou imóvel com preço médio e
+                  cotações automáticas de ações, FIIs, Bitcoin e dólar no mesmo
+                  painel.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2">
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 flex items-start gap-3">
+                <Lock className="h-5 w-5 text-indigo-600 shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-sm font-bold text-slate-900">
+                    Sem senha bancária
+                  </p>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Lançamento rápido ou OFX oficial
+                  </p>
+                </div>
+              </div>
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 flex items-start gap-3">
+                <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-sm font-bold text-slate-900">
+                    Pronto para LGPD
+                  </p>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Seus dados são seus, exclusão em 1 clique
+                  </p>
+                </div>
+              </div>
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 flex items-start gap-3">
+                <CreditCard className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-sm font-bold text-slate-900">
+                    Checkout Stripe
+                  </p>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Criptografia bancária e 7 dias de garantia
+                  </p>
+                </div>
+              </div>
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 flex items-start gap-3">
+                <Smartphone className="h-5 w-5 text-cyan-600 shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-sm font-bold text-slate-900">
+                    Web + PWA Mobile
+                  </p>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Instale no iPhone e Android sem loja
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* --- PRICING SECTION --- */}
         <section
           id="pricing"
@@ -1113,7 +1272,13 @@ export default function LandingPage() {
                       type="button"
                       aria-expanded={isOpen}
                       aria-controls={panelId}
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      onClick={() => {
+                        const nextOpen = isOpen ? null : idx;
+                        setOpenFaq(nextOpen);
+                        if (nextOpen !== null) {
+                          trackEvent("faq_open", { question_index: idx });
+                        }
+                      }}
                       className="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-slate-900 hover:bg-slate-50 transition-colors"
                     >
                       <span>{item.q}</span>
@@ -1182,7 +1347,27 @@ export default function LandingPage() {
             <span>FinTogether</span>
           </div>
 
-          <div className="flex gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <a
+              href="/controle-financeiro-casal"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo("/controle-financeiro-casal");
+              }}
+              className="hover:text-white transition-colors"
+            >
+              Controle Financeiro para Casal
+            </a>
+            <a
+              href="/conta-conjunta-online"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo("/conta-conjunta-online");
+              }}
+              className="hover:text-white transition-colors"
+            >
+              Conta Conjunta Online
+            </a>
             <a
               href={`${appDomain}/terms`}
               className="hover:text-white transition-colors"
