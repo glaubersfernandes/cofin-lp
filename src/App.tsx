@@ -22,6 +22,9 @@ import {
   X,
   Menu,
   Lock,
+  Scale,
+  Wallet,
+  Activity,
 } from "lucide-react";
 
 type BillingCycle = "MONTHLY" | "YEARLY";
@@ -152,8 +155,8 @@ const FAQS = [
     a: "Não! Uma única assinatura do plano Casal & Família (R$ 29,90/mês ou R$ 24,16/mês no plano anual) libera o Workspace compartilhado para até 5 membros. Você convida seu parceiro(a) por e-mail e cada um acessa com seu próprio login e senha.",
   },
   {
-    q: "Como funciona a visão 'Meu, Seu e Nosso'?",
-    a: "Dentro do mesmo espaço compartilhado, cada lançamento registra automaticamente quem criou (ex: Lucas ou Marina). Com 1 clique no topo do Dashboard e da tela de Transações, vocês filtram o que é gasto conjunto ('Nosso') ou individual de cada um.",
+    q: "Como funciona a visão 'Meu, Seu e Nosso' e o Acerto de Contas do Casal?",
+    a: "Dentro do mesmo espaço compartilhado, cada lançamento registra automaticamente quem pagou (ex: Lucas ou Marina). Com 1 clique vocês filtram gastos individuais ou da casa, e o painel de Acerto de Contas calcula automaticamente quanto transferir no mês — em divisão 50/50 ou proporcional à renda de cada um.",
   },
   {
     q: "É seguro? Vocês pedem a senha do meu banco?",
@@ -731,16 +734,17 @@ export default function LandingPage() {
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
                     <span>
-                      <strong>Faturas e Parcelamentos sob controle:</strong>{" "}
-                      veja o impacto das parcelas nos próximos meses antes de
-                      comprar.
+                      <strong>Acerto de contas automático:</strong> saiba quem
+                      pagou mais no mês e quanto transferir (50/50 ou
+                      proporcional).
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
                     <span>
-                      <strong>Investimentos + OFX:</strong> importe extratos
-                      bancários e acompanhe Ações, FIIs e Cripto automaticamente.
+                      <strong>Quanto posso gastar hoje + Score 0–100:</strong>{" "}
+                      limite diário seguro e dicas inteligentes antes de passar
+                      o cartão.
                     </span>
                   </li>
                 </ul>
@@ -752,14 +756,181 @@ export default function LandingPage() {
         {/* --- FEATURES BENTO GRID --- */}
         <section id="features" className="scroll-mt-20 py-24 bg-slate-50">
           <div className="container mx-auto px-4">
-            <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <div className="text-center max-w-3xl mx-auto mb-14 space-y-4">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold">
+                <Sparkles className="h-3.5 w-3.5" /> Inteligência Financeira no
+                Dashboard
+              </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
                 Tudo o que vocês precisam para crescer juntos
               </h2>
               <p className="text-lg text-slate-600">
-                Do controle do cafézinho até a carteira de ações e metas de
-                longo prazo.
+                Decisões claras antes de gastar, acerto justo no fim do mês e
+                controle completo das contas até a carteira de investimentos.
               </p>
+            </div>
+
+            {/* Destaque Onda 1: 3 Diferenciais de Inteligência Financeira */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl mx-auto mb-8">
+              {/* 1. Acerto de Contas do Casal */}
+              <div className="bg-white rounded-2xl p-7 border-2 border-indigo-200/80 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-5">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="h-11 w-11 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center">
+                      <Scale className="h-6 w-6" />
+                    </div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
+                      50/50 ou Proporcional
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-900">
+                    Acerto de Contas do Casal
+                  </h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">
+                    Calcula automaticamente quem pagou mais nas despesas da casa
+                    e mostra exatamente quanto transferir para equilibrar o mês,
+                    seja em divisão igual (50/50) ou proporcional à renda.
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-2.5">
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-slate-700">
+                        Lucas (60%)
+                      </span>
+                      <span className="font-bold text-slate-900">
+                        R$ 2.400,00
+                      </span>
+                    </div>
+                    <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                      <div className="h-full w-[60%] bg-indigo-600 rounded-full" />
+                    </div>
+                    <div className="flex items-center justify-between text-xs pt-0.5">
+                      <span className="font-semibold text-slate-700">
+                        Marina (40%)
+                      </span>
+                      <span className="font-bold text-slate-900">
+                        R$ 1.600,00
+                      </span>
+                    </div>
+                    <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                      <div className="h-full w-[40%] bg-pink-500 rounded-full" />
+                    </div>
+                  </div>
+                  <div className="rounded-lg bg-indigo-50 border border-indigo-200/70 px-3 py-2 text-xs font-semibold text-indigo-800 flex items-center justify-between">
+                    <span>Acerto 50/50:</span>
+                    <span>Marina → Lucas: R$ 400</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* 2. Quanto Posso Gastar Hoje (Safe-to-Spend) */}
+              <div className="bg-white rounded-2xl p-7 border-2 border-emerald-200/80 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-5">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="h-11 w-11 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center">
+                      <Wallet className="h-6 w-6" />
+                    </div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">
+                      Safe-to-Spend
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-900">
+                    Quanto Posso Gastar Hoje
+                  </h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">
+                    Antes de sair ou passar o cartão, veja o saldo livre do mês
+                    já descontando contas comprometidas e descubra seu limite
+                    diário seguro até o fechamento do mês.
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                      Limite diário seguro
+                    </span>
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+                      Saudável
+                    </span>
+                  </div>
+                  <div className="flex items-baseline justify-between">
+                    <span className="text-2xl font-extrabold text-slate-900">
+                      R$ 145,00
+                      <span className="text-xs font-semibold text-slate-500">
+                        /dia
+                      </span>
+                    </span>
+                    <span className="text-xs text-slate-500">
+                      12 dias restantes
+                    </span>
+                  </div>
+                  <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div className="h-full w-[68%] bg-emerald-500 rounded-full" />
+                  </div>
+                  <div className="text-[11px] text-slate-500 flex items-center justify-between">
+                    <span>Saldo livre no mês</span>
+                    <strong className="text-slate-800">R$ 1.740,00</strong>
+                  </div>
+                </div>
+              </div>
+
+              {/* 3. Score de Saúde Financeira + Dicas Inteligentes */}
+              <div className="bg-white rounded-2xl p-7 border-2 border-blue-200/80 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-5">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="h-11 w-11 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center">
+                      <Activity className="h-6 w-6" />
+                    </div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100">
+                      Score 0–100 + Dicas
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-900">
+                    Score de Saúde Financeira
+                  </h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">
+                    Avalia automaticamente taxa de poupança, peso das faturas de
+                    cartão e aderência aos orçamentos, exibindo alertas e dicas
+                    inteligentes personalizadas no Dashboard.
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-2xl font-extrabold text-blue-600">
+                        84
+                      </span>
+                      <span className="text-xs font-semibold text-slate-400">
+                        / 100
+                      </span>
+                    </div>
+                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700">
+                      Excelente
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-1.5 text-[11px] text-center">
+                    <div className="rounded-lg bg-white border border-slate-200 py-1 px-1.5">
+                      <div className="text-slate-500">Poupança</div>
+                      <div className="font-bold text-emerald-600">24%</div>
+                    </div>
+                    <div className="rounded-lg bg-white border border-slate-200 py-1 px-1.5">
+                      <div className="text-slate-500">Cartão</div>
+                      <div className="font-bold text-slate-800">22%</div>
+                    </div>
+                    <div className="rounded-lg bg-white border border-slate-200 py-1 px-1.5">
+                      <div className="text-slate-500">Metas</div>
+                      <div className="font-bold text-indigo-600">95%</div>
+                    </div>
+                  </div>
+                  <div className="rounded-lg bg-blue-50/80 border border-blue-200/70 px-2.5 py-2 text-[11px] text-blue-900 leading-snug">
+                    <strong>Dica:</strong> Poupança acima de 20% no mês. Bom
+                    momento para reforçar a meta da viagem.
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
@@ -875,8 +1046,8 @@ export default function LandingPage() {
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
                   Aluguel, supermercado e contas fixas ficam no Workspace do
-                  Casal com autoria automática, enquanto cada um mantém seu
-                  Workspace Pessoal privado.
+                  Casal com autoria automática e Acerto de Contas 50/50 ou
+                  proporcional, enquanto cada um mantém seu espaço privado.
                 </p>
               </div>
 
@@ -1194,13 +1365,16 @@ export default function LandingPage() {
                     <li className="flex items-center gap-2.5">
                       <Check className="h-4 w-4 text-indigo-600 shrink-0" />
                       <span>
-                        <strong>Visão &ldquo;Meu, Seu e Nosso&rdquo;</strong> em
-                        tempo real
+                        <strong>Acerto de Contas do Casal</strong> (50/50 ou
+                        proporcional)
                       </span>
                     </li>
                     <li className="flex items-center gap-2.5">
                       <Check className="h-4 w-4 text-indigo-600 shrink-0" />
-                      <span>Convites por e-mail e controle de permissões</span>
+                      <span>
+                        <strong>Visão &ldquo;Meu, Seu e Nosso&rdquo;</strong> +
+                        Safe-to-Spend e Score 0–100
+                      </span>
                     </li>
                     <li className="flex items-center gap-2.5">
                       <Check className="h-4 w-4 text-indigo-600 shrink-0" />

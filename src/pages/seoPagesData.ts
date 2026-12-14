@@ -41,10 +41,10 @@ export const SEO_PAGES: Record<SeoPageSlug, SeoPageContent> = {
     subtitle:
       "Abandone planilhas que ninguém atualiza e prints no WhatsApp. Com o FinTogether, cada pessoa tem seu login individual e o casal acompanha gastos da casa, cartões e metas em tempo real.",
     highlights: [
-      "Visão 'Meu, Seu e Nosso' no Dashboard e no Extrato com 1 clique",
-      "1 única assinatura para até 5 membros — cada um com seu login e senha",
-      "Faturas de cartão, parcelamentos, metas do casal e importação OFX",
-      "Privacidade total: nunca pedimos a senha do seu banco",
+      "Acerto de Contas do Casal automático (divisão 50/50 ou proporcional)",
+      "Quanto Posso Gastar Hoje (Safe-to-Spend) com limite diário seguro",
+      "Score de Saúde Financeira (0–100) + dicas inteligentes no Dashboard",
+      "Visão 'Meu, Seu e Nosso' e 1 assinatura para até 5 membros — sem senha bancária",
     ],
     sections: [
       {
@@ -52,12 +52,12 @@ export const SEO_PAGES: Record<SeoPageSlug, SeoPageContent> = {
         body: "Na prática, planilhas dependem de uma única pessoa lembrar de lançar tudo no fim de semana. Quando o outro compra algo no cartão ou parcela uma despesa da casa, o controle fica desatualizado e surgem cobranças desnecessárias. Um app compartilhado resolve isso na hora do gasto, direto pelo celular.",
       },
       {
-        title: "Como funciona o método 'Meu, Seu e Nosso'",
-        body: "No FinTogether, vocês criam um Workspace do Casal e mantêm seus Workspaces Pessoais separados. Dentro do espaço compartilhado, cada lançamento registra automaticamente quem pagou (ex.: Lucas ou Marina), permitindo filtrar em 1 clique o que é gasto conjunto da casa e o que é despesa individual de cada um.",
+        title: "Visão 'Meu, Seu e Nosso' + Acerto de Contas 50/50 ou Proporcional",
+        body: "No FinTogether, vocês criam um Workspace do Casal e mantêm seus Workspaces Pessoais separados. Dentro do espaço compartilhado, cada lançamento registra automaticamente quem pagou (ex.: Lucas ou Marina), e o painel de Acerto de Contas calcula automaticamente quanto transferir no mês — em divisão igual (50/50) ou proporcional à renda de cada um.",
       },
       {
-        title: "Faturas de cartão, parcelas e metas do casal no mesmo lugar",
-        body: "Em vez de descobrir o valor da fatura só quando ela fecha, o casal acompanha o limite disponível, compras parceladas ativas (ex.: 4/12 pagas), orçamentos mensais por categoria e metas compartilhadas como viagem, reserva de emergência ou imóvel próprio.",
+        title: "Quanto posso gastar hoje e Score de Saúde Financeira (0–100)",
+        body: "Além de faturas de cartão, compras parceladas e metas conjuntas, o Dashboard mostra o saldo livre do mês com o limite diário seguro (Safe-to-Spend) antes de sair para gastar, além de um Score de Saúde Financeira de 0 a 100 com dicas inteligentes sobre poupança, cartão e orçamentos.",
       },
     ],
     faqs: [
@@ -94,9 +94,9 @@ export const SEO_PAGES: Record<SeoPageSlug, SeoPageContent> = {
       "Muitos casais buscam uma conta conjunta online apenas para ter visibilidade dos gastos da casa — sem perder benefícios dos seus bancos atuais nem compartilhar senhas. O FinTogether entrega essa visão unificada em tempo real.",
     highlights: [
       "Cada pessoa mantém seus bancos e cartões atuais (Nubank, Itaú, Inter, BTG etc.)",
-      "Workspace compartilhado com visão consolidada de saldo, faturas e metas",
-      "Controle de permissões (Admin, Editor ou Visualizador) e autoria por lançamento",
-      "Importação OFX em 1 clique + exportação em PDF e Excel",
+      "Acerto de Contas do Casal automático (50/50 ou proporcional) sem planilhas",
+      "Quanto Posso Gastar Hoje (Safe-to-Spend) e Score de Saúde Financeira (0–100)",
+      "Importação OFX em 1 clique + permissões por membro (Admin, Editor, Visualizador)",
     ],
     sections: [
       {
@@ -109,8 +109,8 @@ export const SEO_PAGES: Record<SeoPageSlug, SeoPageContent> = {
       },
       {
         title:
-          "Ideal para dividir aluguel, mercado, viagens e reserva de emergência",
-        body: "Registre receitas e despesas compartilhadas, acompanhe quanto cada um contribuiu no mês, receba lembretes por e-mail antes do vencimento das contas e acompanhe a evolução patrimonial do casal em um só lugar.",
+          "Ideal para dividir aluguel, mercado, viagens e equilibrar as contas do mês",
+        body: "Registre receitas e despesas compartilhadas, veja automaticamente quem pagou mais e quanto transferir no Acerto de Contas (50/50 ou proporcional), confira seu limite diário seguro (Quanto Posso Gastar Hoje) e acompanhe o Score de Saúde Financeira com dicas personalizadas no Dashboard.",
       },
     ],
     faqs: [
