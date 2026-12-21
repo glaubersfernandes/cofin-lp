@@ -120,8 +120,10 @@ function loadExternalScript(src: string, id: string): void {
 
 function initGa4(measurementId: string): void {
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag(...args: unknown[]) {
-    window.dataLayer?.push(args);
+  window.gtag = function gtag() {
+    // gtag.js requires the native Arguments object (not a rest-parameter Array)
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer?.push(arguments);
   };
   window.gtag("js", new Date());
   window.gtag("config", measurementId);
@@ -157,9 +159,10 @@ function initMetaPixel(pixelId: string): void {
 
 function initClarity(projectId: string): void {
   if (!window.clarity) {
-    const clarity: ClarityFn = function (...args: unknown[]) {
+    const clarity: ClarityFn = function () {
       clarity.q = clarity.q || [];
-      clarity.q.push(args);
+      // eslint-disable-next-line prefer-rest-params
+      clarity.q.push(arguments as unknown as unknown[]);
     };
     clarity.q = [];
     window.clarity = clarity;
