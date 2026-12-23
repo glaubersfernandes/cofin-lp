@@ -30,6 +30,7 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
   });
 
   useEffect(() => {
+    const canonicalUrl = `https://fintogether.com.br${page.slug}`;
     document.title = page.metaTitle;
     const descMeta = document.querySelector('meta[name="description"]');
     if (descMeta) {
@@ -37,9 +38,44 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
     }
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) {
-      canonical.setAttribute("href", `https://fintogether.com.br${page.slug}`);
+      canonical.setAttribute("href", canonicalUrl);
     }
+    const ogUpdates: Array<[string, string]> = [
+      ['meta[property="og:title"]', page.metaTitle],
+      ['meta[property="og:description"]', page.metaDescription],
+      ['meta[property="og:url"]', canonicalUrl],
+    ];
+    for (const [selector, content] of ogUpdates) {
+      const el = document.querySelector(selector);
+      if (el) {
+        el.setAttribute("content", content);
+      }
+    }
+
+    const faqSchemaId = "ft-seo-faq-jsonld";
+    document.getElementById(faqSchemaId)?.remove();
+    const faqScript = document.createElement("script");
+    faqScript.id = faqSchemaId;
+    faqScript.type = "application/ld+json";
+    faqScript.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: page.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.a,
+        },
+      })),
+    });
+    document.head.appendChild(faqScript);
+
     trackEvent("seo_page_view", { page: page.slug });
+
+    return () => {
+      document.getElementById(faqSchemaId)?.remove();
+    };
   }, [page]);
 
   return (
@@ -82,6 +118,7 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
                 onClick={() =>
                   trackEvent("cta_click", {
                     location: `seo_header:${page.slug}`,
+                    page: page.slug,
                     plan: "STARTER",
                   })
                 }
@@ -129,12 +166,13 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
                 onClick={() =>
                   trackEvent("cta_click", {
                     location: `seo_hero:${page.slug}`,
+                    page: page.slug,
                     plan: page.ctaPlan,
                     billing: "YEARLY",
                   })
                 }
               >
-                Começar no Modo Casal
+                Ativar Modo Casal (7 dias garantia)
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
             </Button>
@@ -149,11 +187,12 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
                 onClick={() =>
                   trackEvent("cta_click", {
                     location: `seo_hero_free:${page.slug}`,
+                    page: page.slug,
                     plan: "STARTER",
                   })
                 }
               >
-                Testar Grátis (Starter)
+                Começar Grátis (Starter)
               </a>
             </Button>
           </div>
@@ -230,12 +269,13 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
                 onClick={() =>
                   trackEvent("cta_click", {
                     location: `seo_bottom_cta:${page.slug}`,
+                    page: page.slug,
                     plan: page.ctaPlan,
                     billing: "YEARLY",
                   })
                 }
               >
-                Criar Conta Grátis Agora
+                Ativar Modo Casal Agora
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
             </Button>
@@ -249,6 +289,31 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
             <span>Garantia de 7 dias</span>
             <span>•</span>
             <span>Cancele em 1 clique</span>
+          </div>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="text-lg font-bold text-slate-900">
+            Outros guias para casais
+          </h2>
+          <div className="grid sm:grid-cols-3 gap-3">
+            {page.relatedSlugs.map((related) => {
+              const target = SEO_PAGES[related];
+              return (
+                <a
+                  key={related}
+                  href={related}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(related);
+                  }}
+                  className="bg-white border border-slate-200 hover:border-indigo-300 rounded-2xl p-4 text-sm font-semibold text-slate-800 hover:text-indigo-700 transition-colors flex items-center justify-between gap-2"
+                >
+                  <span>{target.shortLabel}</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" />
+                </a>
+              );
+            })}
           </div>
         </section>
 

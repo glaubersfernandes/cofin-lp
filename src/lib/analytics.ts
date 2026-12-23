@@ -215,6 +215,12 @@ export function trackEvent(name: string, params?: EventParams): void {
   }
   if (typeof window.fbq === "function") {
     window.fbq("trackCustom", name, cleanParams);
+    if (name === "cta_click" && cleanParams.action !== "login") {
+      window.fbq("track", "Lead", {
+        content_name: String(cleanParams.location ?? "cta"),
+        content_category: String(cleanParams.plan ?? "STARTER"),
+      });
+    }
   }
   if (typeof window.clarity === "function") {
     window.clarity("event", name);
@@ -224,7 +230,8 @@ export function trackEvent(name: string, params?: EventParams): void {
     const pagePath = typeof params?.page === "string" ? params.page : undefined;
     sendLpMetric("PAGE_VIEW", pagePath);
   } else if (name === "cta_click") {
-    sendLpMetric("CTA_CLICK");
+    const pagePath = typeof params?.page === "string" ? params.page : undefined;
+    sendLpMetric("CTA_CLICK", pagePath);
   }
 }
 
@@ -241,10 +248,18 @@ export function buildAppUrl(
   const url = new URL(`${getAppDomain()}${normalizedPath}`);
 
   if (typeof window !== "undefined" && window.location.search) {
+    const allowedUtmKeys = new Set([
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_term",
+      "utm_content",
+    ]);
     const currentParams = new URLSearchParams(window.location.search);
     currentParams.forEach((value, key) => {
-      if (key.toLowerCase().startsWith("utm_") && value) {
-        url.searchParams.set(key, value);
+      const normalizedKey = key.toLowerCase();
+      if (allowedUtmKeys.has(normalizedKey) && value) {
+        url.searchParams.set(normalizedKey, value.trim().slice(0, 100));
       }
     });
   }

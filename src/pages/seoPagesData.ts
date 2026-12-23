@@ -1,6 +1,10 @@
 export type SeoPageSlug =
   | "/controle-financeiro-casal"
-  | "/conta-conjunta-online";
+  | "/conta-conjunta-online"
+  | "/planilha-financeira-casal"
+  | "/acerto-de-contas-casal"
+  | "/cartao-de-credito-compartilhado"
+  | "/importar-ofx-controle-financeiro";
 
 export interface SeoSection {
   title: string;
@@ -27,12 +31,15 @@ export interface SeoPageContent {
   ctaPlan: "FAMILY" | "STARTER";
   relatedSlug: SeoPageSlug;
   relatedLabel: string;
+  shortLabel: string;
+  relatedSlugs: SeoPageSlug[];
 }
 
 export const SEO_PAGES: Record<SeoPageSlug, SeoPageContent> = {
   "/controle-financeiro-casal": {
     slug: "/controle-financeiro-casal",
     badge: "Guia Prático • Finanças a Dois",
+    shortLabel: "Controle Financeiro para Casal",
     title: "Controle Financeiro para Casal sem Planilhas e sem Brigas",
     metaTitle:
       "Controle Financeiro para Casal | App Meu, Seu e Nosso — FinTogether",
@@ -76,14 +83,20 @@ export const SEO_PAGES: Record<SeoPageSlug, SeoPageContent> = {
     ],
     ctaTitle: "Comece o controle financeiro do seu casal hoje",
     ctaSubtitle:
-      "Crie sua conta grátis em menos de 1 minuto e convide seu parceiro(a) por e-mail.",
+      "Escolha o plano Starter grátis ou ative o Modo Casal & Família com garantia incondicional de 7 dias.",
     ctaPlan: "FAMILY",
     relatedSlug: "/conta-conjunta-online",
     relatedLabel: "Ver também: Conta Conjunta Online sem compartilhar senha",
+    relatedSlugs: [
+      "/conta-conjunta-online",
+      "/planilha-financeira-casal",
+      "/acerto-de-contas-casal",
+    ],
   },
   "/conta-conjunta-online": {
     slug: "/conta-conjunta-online",
     badge: "Organização Compartilhada • Sem Senha Bancária",
+    shortLabel: "Conta Conjunta Online",
     title:
       "Conta Conjunta Online: Organize as Finanças a Dois sem Abrir Outro Banco",
     metaTitle:
@@ -129,10 +142,243 @@ export const SEO_PAGES: Record<SeoPageSlug, SeoPageContent> = {
     ],
     ctaTitle: "Tenha a clareza de uma conta conjunta sem burocracia",
     ctaSubtitle:
-      "Comece grátis agora e veja como é simples organizar as contas da casa a dois.",
+      "Comece grátis no Starter ou ative o Modo Casal & Família com 7 dias de garantia incondicional.",
     ctaPlan: "FAMILY",
     relatedSlug: "/controle-financeiro-casal",
     relatedLabel: "Ver também: Guia de Controle Financeiro para Casal",
+    relatedSlugs: [
+      "/controle-financeiro-casal",
+      "/cartao-de-credito-compartilhado",
+      "/importar-ofx-controle-financeiro",
+    ],
+  },
+  "/planilha-financeira-casal": {
+    slug: "/planilha-financeira-casal",
+    badge: "Alternativa à Planilha • Tempo Real",
+    shortLabel: "Alternativa à Planilha de Casal",
+    title: "Planilha Financeira de Casal: Quando Vale Trocar por um App Compartilhado",
+    metaTitle:
+      "Planilha Financeira de Casal vs App Compartilhado — FinTogether",
+    metaDescription:
+      "Procurando planilha financeira para casal? Veja como substituir fórmulas quebradas por um app em tempo real com divisão 50/50, faturas de cartão e logins individuais.",
+    subtitle:
+      "A maioria dos casais começa em uma planilha do Excel ou Google Sheets — e abandona depois de 3 semanas por falta de tempo. O FinTogether mantém a clareza da planilha, mas atualiza tudo em tempo real direto pelo celular.",
+    highlights: [
+      "Sem fórmulas quebradas nem versões duplicadas no WhatsApp",
+      "Lançamento rápido em segundos + importação de extrato OFX",
+      "Acerto de Contas automático (50/50 ou proporcional à renda)",
+      "Metas conjuntas, orçamentos por categoria e alertas de cartão",
+    ],
+    sections: [
+      {
+        title: "Os 3 problemas clássicos da planilha de gastos do casal",
+        body: "Primeiro: apenas uma pessoa costuma manter a planilha, virando 'auditora' dos gastos da casa. Segundo: cartões parcelados e faturas futuras exigem manutenção manual todo mês. Terceiro: no celular, preencher células pequenas faz o casal desistir na segunda semana.",
+      },
+      {
+        title: "Como migrar da planilha em menos de 10 minutos",
+        body: "No FinTogether, você cadastra suas contas e cartões principais, importa o arquivo OFX do último mês para puxar lançamentos sem digitar um por um e convida seu parceiro(a) por e-mail. A partir daí, cada compra entra direto no Workspace compartilhado com autor identificado.",
+      },
+      {
+        title: "Visibilidade mensal sem precisar fechar fórmulas no domingo",
+        body: "Orçamentos, saldo projetado, compras parceladas e Quanto Posso Gastar Hoje (Safe-to-Spend) atualizam sozinhos a cada lançamento — sem precisar revisar PROCV, tabelas dinâmicas ou somas que quebraram.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Ainda consigo exportar meus dados para Excel ou PDF se quiser?",
+        a: "Sim! Você pode exportar relatórios quando precisar para conferência pessoal ou planejamento anual.",
+      },
+      {
+        q: "Preciso começar pagando para testar?",
+        a: "Não. O plano Starter é gratuito para você organizar suas finanças pessoais, e o plano Casal & Família tem garantia incondicional de 7 dias.",
+      },
+      {
+        q: "Dá para separar despesas pessoais das despesas da casa?",
+        a: "Sim. Cada pessoa pode manter seu Workspace individual e usar o Workspace compartilhado apenas para os gastos e metas em comum.",
+      },
+    ],
+    ctaTitle: "Troque a planilha atrasada por clareza em tempo real",
+    ctaSubtitle:
+      "Comece grátis no Starter ou ative o Modo Casal & Família com garantia de 7 dias.",
+    ctaPlan: "FAMILY",
+    relatedSlug: "/acerto-de-contas-casal",
+    relatedLabel: "Ver também: Acerto de Contas do Casal (50/50 ou proporcional)",
+    relatedSlugs: [
+      "/acerto-de-contas-casal",
+      "/controle-financeiro-casal",
+      "/importar-ofx-controle-financeiro",
+    ],
+  },
+  "/acerto-de-contas-casal": {
+    slug: "/acerto-de-contas-casal",
+    badge: "Divisão Justa • 50/50 ou Proporcional",
+    shortLabel: "Acerto de Contas do Casal",
+    title: "Acerto de Contas do Casal: Como Dividir Despesas 50/50 ou Proporcional",
+    metaTitle:
+      "Acerto de Contas do Casal 50/50 ou Proporcional — FinTogether",
+    metaDescription:
+      "Calcule automaticamente quem pagou mais no mês e quanto transferir no acerto de contas do casal — em divisão igual (50/50) ou proporcional à renda.",
+    subtitle:
+      "Chega de somar notinhas no fim do mês para descobrir quem deve para quem. No FinTogether, cada gasto compartilhado registra quem pagou e o sistema calcula o saldo final automaticamente.",
+    highlights: [
+      "Escolha entre divisão igual (50/50) ou proporcional ao salário de cada um",
+      "Identificação automática de quem pagou cada conta (Eu / Parceiro / Nosso)",
+      "Resumo claro de quanto transferir para zerar o mês sem discussões",
+      "Funciona para casais, recém-casados e quem mora junto",
+    ],
+    sections: [
+      {
+        title: "Divisão 50/50 vs. divisão proporcional à renda",
+        body: "Quando o casal tem rendas parecidas, dividir 50/50 costuma ser simples e transparente. Quando há diferença salarial relevante, a divisão proporcional (ex.: 60/40) mantém a mesma porcentagem de esforço financeiro para ambos e evita aperto para quem ganha menos.",
+      },
+      {
+        title: "Como funciona o Acerto automático no FinTogether",
+        body: "Dentro do Workspace compartilhado, basta lançar aluguel, mercado, energia e lazer marcando a conta de origem. Ao longo do mês, o painel consolida o total pago por cada pessoa e mostra em uma linha o valor exato a acertar.",
+      },
+      {
+        title: "Transparência sem abrir mão da autonomia",
+        body: "Despesas individuais continuam fora da divisão no Workspace pessoal de cada um. Assim, ninguém precisa justificar compras pessoais e as contas da casa ficam sempre justas e equilibradas.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Posso trocar entre 50/50 e proporcional quando minha renda mudar?",
+        a: "Sim. Você ajusta os percentuais no Workspace compartilhado a qualquer momento conforme a realidade do casal.",
+      },
+      {
+        q: "Funciona mesmo se cada um usar um banco e cartão diferentes?",
+        a: "Sim! O acerto considera o que foi pago no mês independente do banco ou cartão utilizado por cada pessoa.",
+      },
+      {
+        q: "Serve para quem divide apartamento com amigos ou família?",
+        a: "Sim. O plano Casal & Família cobre até 5 membros no mesmo Workspace com logins individuais.",
+      },
+    ],
+    ctaTitle: "Automatize o acerto de contas do mês",
+    ctaSubtitle:
+      "Ative o Modo Casal & Família com garantia de 7 dias ou comece grátis no Starter.",
+    ctaPlan: "FAMILY",
+    relatedSlug: "/controle-financeiro-casal",
+    relatedLabel: "Ver também: Guia completo de Controle Financeiro para Casal",
+    relatedSlugs: [
+      "/controle-financeiro-casal",
+      "/planilha-financeira-casal",
+      "/cartao-de-credito-compartilhado",
+    ],
+  },
+  "/cartao-de-credito-compartilhado": {
+    slug: "/cartao-de-credito-compartilhado",
+    badge: "Cartões & Parcelas • Sem Surpresas",
+    shortLabel: "Cartão de Crédito Compartilhado",
+    title: "Cartão de Crédito Compartilhado: Controle Faturas e Parcelas do Casal",
+    metaTitle:
+      "Controle de Cartão de Crédito Compartilhado para Casais — FinTogether",
+    metaDescription:
+      "Acompanhe faturas, limites e compras parceladas de vários cartões em casal. Separe gastos pessoais e da casa antes do fechamento da fatura.",
+    subtitle:
+      "A fatura fecha e ninguém lembra o que foi compra da casa e o que foi gasto individual? Com o FinTogether, vocês acompanham todos os cartões, limites e parcelas em um só lugar — sem compartilhar senha do banco.",
+    highlights: [
+      "Visão consolidada de faturas abertas, fechamento e vencimento",
+      "Acompanhamento de compras parceladas nos próximos meses",
+      "Separação clara por autor para o Acerto de Contas do Casal",
+      "Quanto Posso Gastar Hoje já considera o impacto no orçamento",
+    ],
+    sections: [
+      {
+        title: "Por que o cartão é a maior fonte de surpresa no orçamento do casal",
+        body: "Compras parceladas em 6x ou 10x somem da memória no mês seguinte, mas continuam comprometendo a renda futura. Quando cada pessoa usa um banco diferente, fica difícil enxergar o total comprometido antes da fatura fechar.",
+      },
+      {
+        title: "Mais de um cartão, uma única visão do casal",
+        body: "Cadastre cartões Nubank, Itaú, Inter, C6, BTG ou qualquer outro emissor. Cada lançamento mostra categoria, data de pagamento e quem realizou a compra — separando rapidamente o que entra na conta da casa.",
+      },
+      {
+        title: "Planeje o fechamento da fatura sem sustos",
+        body: "Use os orçamentos por categoria e o indicador Quanto Posso Gastar Hoje para saber se o limite do mês está sob controle antes de parcelar a próxima compra.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Preciso conectar meu banco ou informar senha do cartão?",
+        a: "Não. O FinTogether nunca solicita senha bancária nem número completo do cartão — você lança manualmente em segundos ou importa via arquivo OFX.",
+      },
+      {
+        q: "Consigo acompanhar compras parceladas futuras?",
+        a: "Sim. O painel de cartões e lançamentos exibe parcelas e ajuda a prever o comprometimento da renda nos próximos meses.",
+      },
+      {
+        q: "Um cartão pessoal pode ficar fora da visão do casal?",
+        a: "Sim. Mantenha cartões individuais no seu Workspace pessoal e compartilhe apenas o que for despesa da casa.",
+      },
+    ],
+    ctaTitle: "Assuma o controle das faturas e parcelas a dois",
+    ctaSubtitle:
+      "Comece grátis no Starter ou ative o Modo Casal & Família com garantia de 7 dias.",
+    ctaPlan: "FAMILY",
+    relatedSlug: "/conta-conjunta-online",
+    relatedLabel: "Ver também: Conta Conjunta Online sem abrir outro banco",
+    relatedSlugs: [
+      "/conta-conjunta-online",
+      "/acerto-de-contas-casal",
+      "/importar-ofx-controle-financeiro",
+    ],
+  },
+  "/importar-ofx-controle-financeiro": {
+    slug: "/importar-ofx-controle-financeiro",
+    badge: "Privacidade Total • Importação OFX",
+    shortLabel: "Importar OFX sem Senha Bancária",
+    title: "Importar Extrato OFX: Controle Financeiro sem Compartilhar Senha do Banco",
+    metaTitle:
+      "Importar OFX para Controle Financeiro sem Senha do Banco — FinTogether",
+    metaDescription:
+      "Organize contas e cartões importando arquivos OFX em segundos, com deduplicação automática e sem informar credenciais bancárias. Ideal para quem preza por privacidade.",
+    subtitle:
+      "Não quer conectar sua conta bancária em apps de terceiros? A importação de extrato OFX permite atualizar semanas de lançamentos em 1 clique, com segurança total e sem duplicar registros.",
+    highlights: [
+      "Zero senha bancária e zero credenciais de Open Finance obrigatórias",
+      "Deduplicação automática (FITID): reimporte o mês sem duplicar lançamentos",
+      "Compatível com extratos OFX dos principais bancos brasileiros",
+      "Ideal para organizar gastos pessoais e do casal rapidamente",
+    ],
+    sections: [
+      {
+        title: "O que é o arquivo OFX e por que ele é mais seguro?",
+        body: "OFX (Open Financial Exchange) é o formato padrão de extrato oferecido pelo internet banking dos principais bancos do Brasil. Você baixa o arquivo direto do seu banco e importa no FinTogether — sem nunca entregar login, senha ou token.",
+      },
+      {
+        title: "Sem lançamentos duplicados ao reimportar",
+        body: "O FinTogether verifica o identificador único de cada transação (FITID) dentro da conta. Se você importar um período que se sobrepõe ao anterior, lançamentos já registrados são ignorados automaticamente.",
+      },
+      {
+        title: "Atualize o mês inteiro em 1 minuto",
+        body: "Em vez de digitar 60 linhas de extrato no domingo, suba o arquivo OFX, revise as categorias e pronto: o saldo, os orçamentos, o Score de Saúde Financeira e o Acerto de Contas do casal são atualizados na hora.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Quais bancos exportam extrato no formato OFX?",
+        a: "Praticamente todos os grandes bancos e bancos digitais no Brasil oferecem exportação OFX pelo site ou app (Itaú, Bradesco, Banco do Brasil, Santander, Inter, BTG, Nubank PJ/PF conforme conta, entre outros).",
+      },
+      {
+        q: "Se eu importar o mesmo arquivo duas vezes, vai duplicar meus gastos?",
+        a: "Não. O sistema faz deduplicação automática por identificador único (FITID) dentro da conta selecionada.",
+      },
+      {
+        q: "Posso combinar importação OFX com lançamentos manuais no dia a dia?",
+        a: "Sim! Você pode registrar gastos rápidos pelo celular e usar o OFX no fim da semana ou do mês para conferir tudo.",
+      },
+    ],
+    ctaTitle: "Organize seus extratos com privacidade total",
+    ctaSubtitle:
+      "Comece grátis no Starter ou ative o Modo Casal & Família com garantia de 7 dias.",
+    ctaPlan: "FAMILY",
+    relatedSlug: "/conta-conjunta-online",
+    relatedLabel: "Ver também: Conta Conjunta Online sem compartilhar senha",
+    relatedSlugs: [
+      "/conta-conjunta-online",
+      "/planilha-financeira-casal",
+      "/cartao-de-credito-compartilhado",
+    ],
   },
 };
 

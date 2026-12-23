@@ -1634,6 +1634,54 @@ export default function LandingPage() {
                 </li>
                 <li>
                   <a
+                    href="/planilha-financeira-casal"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo("/planilha-financeira-casal");
+                    }}
+                    className="hover:text-white transition-colors"
+                  >
+                    Alternativa à Planilha de Casal
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/acerto-de-contas-casal"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo("/acerto-de-contas-casal");
+                    }}
+                    className="hover:text-white transition-colors"
+                  >
+                    Acerto de Contas do Casal
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/cartao-de-credito-compartilhado"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo("/cartao-de-credito-compartilhado");
+                    }}
+                    className="hover:text-white transition-colors"
+                  >
+                    Cartão de Crédito Compartilhado
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/importar-ofx-controle-financeiro"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo("/importar-ofx-controle-financeiro");
+                    }}
+                    className="hover:text-white transition-colors"
+                  >
+                    Importar Extrato OFX
+                  </a>
+                </li>
+                <li>
+                  <a
                     href={starterUrl}
                     onClick={() =>
                       trackEvent("cta_click", {
