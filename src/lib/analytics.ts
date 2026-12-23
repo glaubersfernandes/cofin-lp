@@ -235,6 +235,42 @@ export function trackEvent(name: string, params?: EventParams): void {
   }
 }
 
+export function setupScrollDepthTracking(
+  page: string,
+  thresholds: readonly number[] = [50, 75]
+): () => void {
+  if (typeof window === "undefined") {
+    return () => {};
+  }
+
+  const fired = new Set<number>();
+
+  const checkScrollDepth = () => {
+    const doc = document.documentElement;
+    const scrollHeight = doc.scrollHeight;
+    const viewportHeight = window.innerHeight;
+    const scrollable = scrollHeight - viewportHeight;
+    if (scrollable <= 0) {
+      return;
+    }
+
+    const scrollTop = window.scrollY || doc.scrollTop || 0;
+    const percent = ((scrollTop + viewportHeight) / scrollHeight) * 100;
+
+    for (const threshold of thresholds) {
+      if (!fired.has(threshold) && percent >= threshold) {
+        fired.add(threshold);
+        trackEvent("scroll_depth", { percent: threshold, page });
+      }
+    }
+  };
+
+  window.addEventListener("scroll", checkScrollDepth, { passive: true });
+  return () => {
+    window.removeEventListener("scroll", checkScrollDepth);
+  };
+}
+
 export function getAppDomain(): string {
   const configured = import.meta.env.VITE_APP_URL?.trim();
   return (configured || "https://app.fintogether.com.br").replace(/\/+$/, "");

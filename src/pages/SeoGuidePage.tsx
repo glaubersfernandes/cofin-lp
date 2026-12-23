@@ -1,6 +1,11 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { buildAppUrl, getAppDomain, trackEvent } from "@/lib/analytics";
+import {
+  buildAppUrl,
+  getAppDomain,
+  setupScrollDepthTracking,
+  trackEvent,
+} from "@/lib/analytics";
 import { SEO_PAGES, type SeoPageSlug } from "@/pages/seoPagesData";
 import {
   ArrowLeft,
@@ -8,9 +13,11 @@ import {
   CheckCircle2,
   CreditCard,
   Lock,
+  Play,
   ShieldCheck,
   Target,
   Users2,
+  X,
 } from "lucide-react";
 
 interface SeoGuidePageProps {
@@ -28,6 +35,37 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
   const starterUrl = buildAppUrl("/register", {
     plan: "STARTER",
   });
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
+
+  useEffect(() => {
+    return setupScrollDepthTracking(page.slug);
+  }, [page.slug]);
+
+  useEffect(() => {
+    if (!isVideoModalOpen) {
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsVideoModalOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isVideoModalOpen]);
+
+  const handleOpenVideoModal = () => {
+    setIsVideoModalOpen(true);
+    trackEvent("video_open", { location: "seo_guide", page: page.slug });
+  };
 
   useEffect(() => {
     const canonicalUrl = `https://fintogether.com.br${page.slug}`;
@@ -198,6 +236,50 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
           </div>
         </section>
 
+        {/* Prova visual (vídeo de demonstração) */}
+        <section
+          aria-label="Demonstração em vídeo do FinTogether"
+          className="bg-white border border-slate-200 rounded-3xl p-4 sm:p-6 shadow-sm space-y-4"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+            <div>
+              <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+                Veja o FinTogether em ação (18s)
+              </h2>
+              <p className="text-sm text-slate-600">
+                Organização financeira compartilhada no celular e computador, sem
+                planilhas.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleOpenVideoModal}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-sm font-semibold transition-colors cursor-pointer shrink-0"
+            >
+              <Play className="h-4 w-4 fill-current" />
+              Assistir agora
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleOpenVideoModal}
+            aria-label="Assistir demonstração do FinTogether em vídeo (18s)"
+            className="group relative block w-full aspect-video rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 cursor-pointer"
+          >
+            <img
+              src="/brag.jpg"
+              alt="Prévia do vídeo de demonstração do FinTogether"
+              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+            <div className="absolute inset-0 bg-slate-950/30 group-hover:bg-slate-950/20 transition-colors flex items-center justify-center">
+              <span className="h-16 w-16 rounded-full bg-indigo-600 group-hover:bg-indigo-500 text-white shadow-xl flex items-center justify-center transition-transform group-hover:scale-105">
+                <Play className="h-7 w-7 fill-current ml-0.5" />
+              </span>
+            </div>
+          </button>
+        </section>
+
         <section className="grid gap-6">
           {page.sections.map((section) => (
             <article
@@ -348,6 +430,55 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
           </div>
         </div>
       </main>
+
+      {isVideoModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="seo-video-modal-title"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              setIsVideoModalOpen(false);
+            }
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4"
+        >
+          <div className="relative w-full max-w-4xl bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div>
+                <h3
+                  id="seo-video-modal-title"
+                  className="text-sm sm:text-base font-bold text-white"
+                >
+                  FinTogether em Ação (18s)
+                </h3>
+                <p className="text-xs text-slate-400">
+                  Veja como é simples e sem atrito gerenciar finanças a dois
+                </p>
+              </div>
+              <button
+                type="button"
+                aria-label="Fechar vídeo"
+                onClick={() => setIsVideoModalOpen(false)}
+                className="h-8 w-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="relative aspect-video rounded-2xl overflow-hidden bg-black border border-slate-800">
+              <video
+                src="/brag.mp4"
+                poster="/brag.jpg"
+                controls
+                autoPlay
+                playsInline
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

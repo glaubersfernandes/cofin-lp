@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { buildAppUrl, getAppDomain, trackEvent } from "@/lib/analytics";
+import {
+  buildAppUrl,
+  getAppDomain,
+  setupScrollDepthTracking,
+  trackEvent,
+} from "@/lib/analytics";
 import { SeoGuidePage } from "@/pages/SeoGuidePage";
 import { isSeoPageSlug } from "@/pages/seoPagesData";
 import {
@@ -275,6 +280,13 @@ export default function LandingPage() {
     };
   }, [isMobileMenuOpen]);
 
+  useEffect(() => {
+    if (pathname !== "/") {
+      return;
+    }
+    return setupScrollDepthTracking("/");
+  }, [pathname]);
+
   const handleBillingChange = (cycle: BillingCycle) => {
     setBillingCycle(cycle);
     trackEvent("billing_cycle_toggle", { billing: cycle });
@@ -283,6 +295,7 @@ export default function LandingPage() {
   const handleOpenVideoModal = (location: string) => {
     setIsVideoModalOpen(true);
     trackEvent("video_modal_open", { location });
+    trackEvent("video_open", { location, page: "/" });
   };
 
   const handleHeroViewChange = (view: HeroView) => {
