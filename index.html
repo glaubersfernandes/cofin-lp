@@ -87,26 +87,58 @@
             "mainEntity": [
               {
                 "@type": "Question",
+                "name": "Posso testar o Modo Casal grátis antes de pagar? Precisa de cartão?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim! Você cria sua conta gratuita e ativa 14 dias grátis completos do plano Casal & Família sem cadastrar cartão de crédito e sem cobrança automática. Se decidir não assinar ao fim dos 14 dias, sua conta volta automaticamente para o plano Starter gratuito sem apagar nenhum dado."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "Precisamos pagar duas assinaturas para usar em casal?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Não! Uma única assinatura do plano Casal & Família (R$ 29,90/mês ou R$ 24,16/mês no plano anual) libera o Workspace compartilhado para até 5 membros. Você convida seu parceiro(a) por e-mail e cada um acessa com seu próprio login e senha."
+                  "text": "Não! Uma única assinatura do plano Casal & Família (R$ 29,90/mês ou R$ 24,16/mês no anual) libera o Workspace compartilhado para até 5 membros. Você convida seu parceiro(a) por e-mail ou link e cada um acessa com seu próprio login e senha."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Como funciona a visão 'Meu, Seu e Nosso'?",
+                "name": "Meus gastos pessoais ficam realmente privados? Como funciona o 'Meu, Seu e Nosso'?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Dentro do mesmo espaço compartilhado, cada lançamento registra automaticamente quem criou (ex: Lucas ou Marina). Com 1 clique no topo do Dashboard e da tela de Transações, vocês filtram o que é gasto conjunto ('Nosso') ou individual de cada um."
+                  "text": "Sim. Cada pessoa tem seu próprio Workspace Pessoal (100% privado, onde o parceiro não tem acesso) e um Workspace Compartilhado apenas para as contas da casa. Dentro do espaço do casal, cada lançamento registra quem pagou, permitindo filtrar por autor e calcular automaticamente o Acerto de Contas (50/50 ou proporcional à renda)."
                 }
               },
               {
                 "@type": "Question",
-                "name": "É seguro? Vocês pedem a senha do meu banco?",
+                "name": "Vou ter que lançar tudo na mão? Tem Open Finance ou importação de banco?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Totalmente seguro. Nós NUNCA pedimos sua senha bancária. Você pode lançar suas despesas em segundos pelo celular ou importar o extrato OFX do seu banco com 1 clique e deduplicação inteligente."
+                  "text": "Você não precisa perder tempo com planilhas nem informar senha bancária. No dia a dia, um lançamento leva cerca de 5 segundos pelo celular (PWA). Contas fixas e compras parceladas são lançadas automaticamente todos os meses, e você pode importar extratos OFX em 1 clique com deduplicação automática — disponível nos 14 dias grátis e nos planos pagos. Open Finance opcional está no nosso roadmap futuro."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "É seguro? Como meus dados são protegidos?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Nunca pedimos senha bancária nem dados de acesso ao seu banco. Toda comunicação usa HTTPS/TLS, senhas são armazenadas com hash criptográfico BCrypt, os dados são isolados por Workspace e os pagamentos são processados pelo Stripe (certificado PCI-DSS Nível 1). Em conformidade com a LGPD, você pode exportar tudo em PDF/Excel ou excluir sua conta em 1 clique."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Quais formas de pagamento são aceitas e como funciona a garantia?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "As assinaturas são pagas com cartão de crédito via Stripe, no ciclo mensal ou anual (com 2 meses grátis). Além dos 14 dias grátis sem cartão no Modo Casal, toda assinatura conta com garantia incondicional de reembolso de 7 dias após a contratação (Art. 49 do CDC) e cancelamento online em 1 clique, sem multa ou fidelidade."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "O que acontece com meus dados se eu cancelar ou terminar o teste de 14 dias?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Nenhum dado é apagado. Ao final do teste de 14 dias (ou após um cancelamento), o espaço volta ao plano Starter gratuito: o proprietário continua usando normalmente dentro dos limites gratuitos, o parceiro convidado mantém acesso de leitura aos lançamentos compartilhados e vocês podem exportar os relatórios em PDF ou Excel quando quiserem."
                 }
               },
               {
@@ -114,15 +146,15 @@
                 "name": "Posso usar no celular como aplicativo?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Sim! O FinTogether possui tecnologia PWA de última geração: basta abrir no Safari (iPhone) ou Chrome (Android) e tocar em 'Adicionar à Tela de Início' para ter o app completo instalado sem ocupar memória."
+                  "text": "Sim! O FinTogether é um Web App (PWA): basta abrir no Safari (iPhone) ou Chrome (Android) e tocar em 'Adicionar à Tela de Início' para ter o app completo instalado sem ocupar espaço na loja."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Tem fidelidade ou multa de cancelamento?",
+                "name": "Quem é a empresa por trás do FinTogether e qual o prazo de suporte?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Nenhuma. Você pode começar grátis no plano Starter ou testar os planos Pro e Casal & Família com garantia incondicional de 7 dias e cancelar quando quiser com 1 clique."
+                  "text": "O FinTogether é desenvolvido e operado pela G3S Tecnologia (Fortaleza/CE, Brasil). Nosso suporte oficial atende por e-mail em contato@fintogether.com.br com prazo médio de resposta de até 1 dia útil, e questões de privacidade/LGPD podem ser enviadas diretamente ao nosso DPO em privacidade@fintogether.com.br."
                 }
               }
             ]

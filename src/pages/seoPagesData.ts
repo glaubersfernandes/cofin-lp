@@ -78,12 +78,12 @@ export const SEO_PAGES: Record<SeoPageSlug, SeoPageContent> = {
       },
       {
         q: "Quanto custa para o casal inteiro?",
-        a: "Vocês podem começar grátis no plano Starter e, quando quiserem compartilhar o espaço do casal, uma única assinatura do plano Casal & Família (R$ 29,90/mês ou R$ 24,16/mês no anual) cobre até 5 pessoas.",
+        a: "Vocês podem testar o plano Casal & Família grátis por 14 dias sem cartão de crédito e sem cobrança automática. Depois do teste, uma única assinatura (R$ 29,90/mês ou R$ 24,16/mês no anual) cobre até 5 pessoas — ou vocês podem continuar grátis no Starter individual.",
       },
     ],
     ctaTitle: "Comece o controle financeiro do seu casal hoje",
     ctaSubtitle:
-      "Escolha o plano Starter grátis ou ative o Modo Casal & Família com garantia incondicional de 7 dias.",
+      "Teste o Modo Casal & Família grátis por 14 dias sem cartão — sem cobrança automática e com garantia de 7 dias após assinar.",
     ctaPlan: "FAMILY",
     relatedSlug: "/conta-conjunta-online",
     relatedLabel: "Ver também: Conta Conjunta Online sem compartilhar senha",
@@ -142,7 +142,7 @@ export const SEO_PAGES: Record<SeoPageSlug, SeoPageContent> = {
     ],
     ctaTitle: "Tenha a clareza de uma conta conjunta sem burocracia",
     ctaSubtitle:
-      "Comece grátis no Starter ou ative o Modo Casal & Família com 7 dias de garantia incondicional.",
+      "Teste o Modo Casal & Família grátis por 14 dias sem cartão e sem cobrança automática.",
     ctaPlan: "FAMILY",
     relatedSlug: "/controle-financeiro-casal",
     relatedLabel: "Ver também: Guia de Controle Financeiro para Casal",
@@ -190,7 +190,7 @@ export const SEO_PAGES: Record<SeoPageSlug, SeoPageContent> = {
       },
       {
         q: "Preciso começar pagando para testar?",
-        a: "Não. O plano Starter é gratuito para você organizar suas finanças pessoais, e o plano Casal & Família tem garantia incondicional de 7 dias.",
+        a: "Não. Você pode testar o plano Casal & Família grátis por 14 dias sem cadastrar cartão e sem cobrança automática. Se não assinar depois, a conta volta ao plano Starter gratuito sem apagar nenhum dado.",
       },
       {
         q: "Dá para separar despesas pessoais das despesas da casa?",
@@ -199,7 +199,7 @@ export const SEO_PAGES: Record<SeoPageSlug, SeoPageContent> = {
     ],
     ctaTitle: "Troque a planilha atrasada por clareza em tempo real",
     ctaSubtitle:
-      "Comece grátis no Starter ou ative o Modo Casal & Família com garantia de 7 dias.",
+      "Teste o Modo Casal & Família grátis por 14 dias sem cartão e sem cobrança automática.",
     ctaPlan: "FAMILY",
     relatedSlug: "/acerto-de-contas-casal",
     relatedLabel: "Ver também: Acerto de Contas do Casal (50/50 ou proporcional)",
@@ -256,7 +256,7 @@ export const SEO_PAGES: Record<SeoPageSlug, SeoPageContent> = {
     ],
     ctaTitle: "Automatize o acerto de contas do mês",
     ctaSubtitle:
-      "Ative o Modo Casal & Família com garantia de 7 dias ou comece grátis no Starter.",
+      "Teste o Modo Casal & Família grátis por 14 dias sem cartão — sem cobrança automática.",
     ctaPlan: "FAMILY",
     relatedSlug: "/controle-financeiro-casal",
     relatedLabel: "Ver também: Guia completo de Controle Financeiro para Casal",
@@ -313,7 +313,7 @@ export const SEO_PAGES: Record<SeoPageSlug, SeoPageContent> = {
     ],
     ctaTitle: "Assuma o controle das faturas e parcelas a dois",
     ctaSubtitle:
-      "Comece grátis no Starter ou ative o Modo Casal & Família com garantia de 7 dias.",
+      "Teste o Modo Casal & Família grátis por 14 dias sem cartão e sem cobrança automática.",
     ctaPlan: "FAMILY",
     relatedSlug: "/conta-conjunta-online",
     relatedLabel: "Ver também: Conta Conjunta Online sem abrir outro banco",
@@ -370,7 +370,7 @@ export const SEO_PAGES: Record<SeoPageSlug, SeoPageContent> = {
     ],
     ctaTitle: "Organize seus extratos com privacidade total",
     ctaSubtitle:
-      "Comece grátis no Starter ou ative o Modo Casal & Família com garantia de 7 dias.",
+      "Teste a importação OFX e o Modo Casal grátis por 14 dias sem cartão e sem cobrança automática.",
     ctaPlan: "FAMILY",
     relatedSlug: "/conta-conjunta-online",
     relatedLabel: "Ver também: Conta Conjunta Online sem compartilhar senha",

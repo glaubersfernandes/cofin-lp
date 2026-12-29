@@ -7,9 +7,11 @@ import {
   trackEvent,
 } from "@/lib/analytics";
 import { SEO_PAGES, type SeoPageSlug } from "@/pages/seoPagesData";
+import { CALCULATOR_SLUG } from "@/pages/CoupleCalculatorPage";
 import {
   ArrowLeft,
   ArrowRight,
+  Calculator,
   CheckCircle2,
   CreditCard,
   Lock,
@@ -152,16 +154,18 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
               className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold"
             >
               <a
-                href={starterUrl}
+                href={registerUrl}
                 onClick={() =>
                   trackEvent("cta_click", {
                     location: `seo_header:${page.slug}`,
                     page: page.slug,
-                    plan: "STARTER",
+                    plan: page.ctaPlan,
+                    billing: "YEARLY",
+                    action: "trial_14d",
                   })
                 }
               >
-                Começar Grátis
+                Testar 14 Dias Grátis
               </a>
             </Button>
           </div>
@@ -207,10 +211,11 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
                     page: page.slug,
                     plan: page.ctaPlan,
                     billing: "YEARLY",
+                    action: "trial_14d",
                   })
                 }
               >
-                Ativar Modo Casal (7 dias garantia)
+                Testar Modo Casal Grátis (14 dias)
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
             </Button>
@@ -230,10 +235,14 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
                   })
                 }
               >
-                Começar Grátis (Starter)
+                Começar Grátis (Individual)
               </a>
             </Button>
           </div>
+          <p className="text-xs text-slate-600">
+            14 dias grátis sem cartão · Sem cobrança automática · Garantia de 7
+            dias após assinar
+          </p>
         </section>
 
         {/* Prova visual (vídeo de demonstração) */}
@@ -354,27 +363,66 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
                     page: page.slug,
                     plan: page.ctaPlan,
                     billing: "YEARLY",
+                    action: "trial_14d",
                   })
                 }
               >
-                Ativar Modo Casal Agora
+                Testar 14 Dias Grátis (Sem Cartão)
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
             </Button>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400 pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-300 pt-2">
             <span className="inline-flex items-center gap-1">
-              <ShieldCheck className="h-4 w-4 text-emerald-400" /> Pagamento
-              seguro via Stripe
+              <ShieldCheck className="h-4 w-4 text-emerald-400" /> 14 dias
+              grátis sem cartão
             </span>
             <span>•</span>
-            <span>Garantia de 7 dias</span>
+            <span>Garantia de 7 dias após assinar</span>
             <span>•</span>
             <span>Cancele em 1 clique</span>
           </div>
         </section>
 
         <section className="space-y-4">
+          <div className="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <div className="h-10 w-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
+                <Calculator className="h-5 w-5" />
+              </div>
+              <div>
+                <h2 className="text-base font-bold text-slate-900">
+                  Quer simular agora quanto cada um deve pagar no mês?
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600">
+                  Use nossa Calculadora Gratuita de Divisão de Despesas do Casal
+                  (50/50 ou proporcional à renda) — sem cadastro.
+                </p>
+              </div>
+            </div>
+            <Button
+              asChild
+              variant="outline"
+              className="border-indigo-300 bg-white hover:bg-indigo-50 text-indigo-700 font-bold rounded-xl shrink-0"
+            >
+              <a
+                href={CALCULATOR_SLUG}
+                onClick={(e) => {
+                  e.preventDefault();
+                  trackEvent("cta_click", {
+                    location: `seo_calculator_banner:${page.slug}`,
+                    page: page.slug,
+                    action: "open_calculator",
+                  });
+                  onNavigate(CALCULATOR_SLUG);
+                }}
+              >
+                Abrir Calculadora Grátis
+                <ArrowRight className="ml-1.5 h-4 w-4" />
+              </a>
+            </Button>
+          </div>
+
           <h2 className="text-lg font-bold text-slate-900">
             Outros guias para casais
           </h2>
