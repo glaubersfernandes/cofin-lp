@@ -61,7 +61,7 @@ const CALCULATOR_FAQS = [
   },
   {
     q: "Como o FinTogether faz esse acerto automaticamente todo mês?",
-    a: "No FinTogether, cada pessoa tem seu próprio login e um Workspace Pessoal privado. Tudo que vocês lançarem no Workspace do Casal (pelo celular em 5s, por recorrência ou via extrato OFX) já identifica quem pagou e mostra em tempo real quanto um precisa transferir para o outro.",
+    a: "No FinTogether, cada pessoa tem seu próprio login e um Workspace Pessoal privado. Ao criar a conta pelo Modo Casal, os 14 dias grátis ativam automaticamente (sem cartão) com conta e categorias prontas. Tudo que vocês lançarem no Workspace do Casal já identifica quem pagou e abre na tela dedicada de Acerto do Casal com cálculo 50/50 ou proporcional, Copiar Pix em 1 clique (chave opcional e privada) e botão de mês acertado.",
   },
 ];
 
@@ -107,10 +107,18 @@ export function CoupleCalculatorPage({
   const [copied, setCopied] = useState(false);
 
   const appDomain = getAppDomain();
-  const trialUrl = buildAppUrl("/register", {
-    plan: "FAMILY",
-    billing: "YEARLY",
-  });
+  const trialUrl = buildAppUrl(
+    "/register",
+    {
+      plan: "FAMILY",
+      billing: "YEARLY",
+    },
+    {
+      utm_source: "calculadora",
+      utm_medium: "ferramenta",
+      utm_campaign: "divisao_casal",
+    }
+  );
 
   useEffect(() => {
     const canonicalUrl = `https://fintogether.com.br${CALCULATOR_SLUG}`;
@@ -814,9 +822,11 @@ export function CoupleCalculatorPage({
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 No <strong>FinTogether</strong>, cada um lança pelo celular em
-                5s (ou importa o extrato OFX) e o painel calcula o acerto 50/50
-                ou proporcional automaticamente — mantendo os gastos individuais
-                privados.
+                5s (ou importa o extrato OFX) e a tela dedicada de{" "}
+                <strong>Acerto do Casal</strong> calcula a divisão 50/50 ou
+                proporcional, libera <strong>Copiar Pix em 1 clique</strong>{" "}
+                (chave opcional) e permite marcar o mês como acertado — com 14
+                dias grátis ativados automaticamente ao criar sua conta.
               </p>
               <Button
                 asChild

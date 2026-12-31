@@ -223,8 +223,8 @@ export const SEO_PAGES: Record<SeoPageSlug, SeoPageContent> = {
     highlights: [
       "Escolha entre divisão igual (50/50) ou proporcional ao salário de cada um",
       "Identificação automática de quem pagou cada conta (Eu / Parceiro / Nosso)",
-      "Resumo claro de quanto transferir para zerar o mês sem discussões",
-      "Funciona para casais, recém-casados e quem mora junto",
+      "Tela dedicada de Acerto com Copiar Pix em 1 clique e confirmação de mês acertado",
+      "Convite por WhatsApp ou link direto que funciona mesmo antes do parceiro criar conta",
     ],
     sections: [
       {
@@ -232,8 +232,8 @@ export const SEO_PAGES: Record<SeoPageSlug, SeoPageContent> = {
         body: "Quando o casal tem rendas parecidas, dividir 50/50 costuma ser simples e transparente. Quando há diferença salarial relevante, a divisão proporcional (ex.: 60/40) mantém a mesma porcentagem de esforço financeiro para ambos e evita aperto para quem ganha menos.",
       },
       {
-        title: "Como funciona o Acerto automático no FinTogether",
-        body: "Dentro do Workspace compartilhado, basta lançar aluguel, mercado, energia e lazer marcando a conta de origem. Ao longo do mês, o painel consolida o total pago por cada pessoa e mostra em uma linha o valor exato a acertar.",
+        title: "Como funciona a tela dedicada de Acerto do Casal no FinTogether",
+        body: "Dentro do Workspace compartilhado, basta lançar aluguel, mercado, energia e lazer pelo celular em 5 segundos ou via OFX. A tela de Acerto do Casal lista todos os gastos compartilhados do mês, calcula o valor exato a transferir, permite copiar a chave Pix do parceiro em 1 clique (opcional e oculta por padrão) e marcar o mês como acertado.",
       },
       {
         title: "Transparência sem abrir mão da autonomia",

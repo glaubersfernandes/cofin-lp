@@ -30,13 +30,27 @@ interface SeoGuidePageProps {
 export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
   const page = SEO_PAGES[slug];
   const appDomain = getAppDomain();
-  const registerUrl = buildAppUrl("/register", {
-    plan: page.ctaPlan,
-    billing: "YEARLY",
-  });
-  const starterUrl = buildAppUrl("/register", {
-    plan: "STARTER",
-  });
+  const seoCampaign = page.slug.replace(/^\//, "");
+  const defaultSeoUtms = {
+    utm_source: "guia_seo",
+    utm_medium: "conteudo",
+    utm_campaign: seoCampaign,
+  };
+  const registerUrl = buildAppUrl(
+    "/register",
+    {
+      plan: page.ctaPlan,
+      billing: "YEARLY",
+    },
+    defaultSeoUtms
+  );
+  const starterUrl = buildAppUrl(
+    "/register",
+    {
+      plan: "STARTER",
+    },
+    defaultSeoUtms
+  );
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
 
   useEffect(() => {

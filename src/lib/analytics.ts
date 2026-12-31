@@ -276,15 +276,27 @@ export function getAppDomain(): string {
   return (configured || "https://app.fintogether.com.br").replace(/\/+$/, "");
 }
 
+export type UtmParamKey =
+  | "utm_source"
+  | "utm_medium"
+  | "utm_campaign"
+  | "utm_term"
+  | "utm_content";
+
+export type DefaultUtmParams = Partial<Record<UtmParamKey, string>>;
+
 export function buildAppUrl(
   path: string,
-  extraParams?: Record<string, string | undefined>
+  extraParams?: Record<string, string | undefined>,
+  defaultUtms?: DefaultUtmParams
 ): string {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const url = new URL(`${getAppDomain()}${normalizedPath}`);
 
+  let hasExternalUtmSource = false;
+
   if (typeof window !== "undefined" && window.location.search) {
-    const allowedUtmKeys = new Set([
+    const allowedUtmKeys = new Set<string>([
       "utm_source",
       "utm_medium",
       "utm_campaign",
@@ -294,10 +306,23 @@ export function buildAppUrl(
     const currentParams = new URLSearchParams(window.location.search);
     currentParams.forEach((value, key) => {
       const normalizedKey = key.toLowerCase();
-      if (allowedUtmKeys.has(normalizedKey) && value) {
-        url.searchParams.set(normalizedKey, value.trim().slice(0, 100));
+      const trimmed = value.trim();
+      if (allowedUtmKeys.has(normalizedKey) && trimmed) {
+        url.searchParams.set(normalizedKey, trimmed.slice(0, 100));
+        if (normalizedKey === "utm_source") {
+          hasExternalUtmSource = true;
+        }
       }
     });
+  }
+
+  if (!hasExternalUtmSource && defaultUtms) {
+    for (const [key, value] of Object.entries(defaultUtms)) {
+      const trimmed = value?.trim();
+      if (trimmed) {
+        url.searchParams.set(key, trimmed.slice(0, 100));
+      }
+    }
   }
 
   if (extraParams) {

@@ -173,11 +173,11 @@ const NAV_LINKS = [
 const FAQS = [
   {
     q: "Posso testar o Modo Casal grátis antes de pagar? Precisa de cartão?",
-    a: "Sim! Você cria sua conta gratuita e ativa 14 dias grátis completos do plano Casal & Família sem cadastrar cartão de crédito e sem cobrança automática. Se decidir não assinar ao fim dos 14 dias, sua conta volta automaticamente para o plano Starter gratuito sem apagar nenhum dado.",
+    a: "Sim! Ao criar sua conta pelo botão do Modo Casal, os 14 dias grátis completos do plano Casal & Família são ativados automaticamente — sem cadastrar cartão de crédito e sem cobrança automática. Você já entra com conta e categorias padrão prontas para lançar e, se decidir não assinar ao fim dos 14 dias, sua conta volta automaticamente para o plano Starter gratuito sem apagar nenhum dado.",
   },
   {
     q: "Precisamos pagar duas assinaturas para usar em casal?",
-    a: "Não! Uma única assinatura do plano Casal & Família (R$ 29,90/mês ou R$ 24,16/mês no anual) libera o Workspace compartilhado para até 5 membros. Você convida seu parceiro(a) por e-mail ou link e cada um acessa com seu próprio login e senha.",
+    a: "Não! Uma única assinatura do plano Casal & Família (R$ 29,90/mês ou R$ 24,16/mês no anual) libera o Workspace compartilhado para até 5 membros. Você convida seu parceiro(a) por e-mail, link direto ou WhatsApp — mesmo que ele(a) ainda não tenha conta, o convite fica salvo durante o cadastro e abre direto no espaço do casal com logins individuais.",
   },
   {
     q: "Meus gastos pessoais ficam realmente privados? Como funciona o 'Meu, Seu e Nosso'?",
@@ -193,7 +193,7 @@ const FAQS = [
   },
   {
     q: "Quais formas de pagamento são aceitas e como funciona a garantia?",
-    a: "As assinaturas são pagas com cartão de crédito via Stripe, no ciclo mensal ou anual (com 2 meses grátis). Além dos 14 dias grátis sem cartão no Modo Casal, toda assinatura conta com garantia incondicional de reembolso de 7 dias após a contratação (Art. 49 do CDC) e cancelamento online em 1 clique, sem multa ou fidelidade.",
+    a: "As assinaturas são pagas com cartão de crédito via Stripe, no ciclo mensal ou anual (com 2 meses grátis). Já no acerto das despesas da casa entre o casal, o app oferece a opção de copiar a chave Pix do parceiro em 1 clique (chave opcional e privada ao espaço) e marcar o mês como acertado. Além dos 14 dias grátis sem cartão, toda assinatura conta com garantia incondicional de reembolso de 7 dias após a contratação (Art. 49 do CDC) e cancelamento online em 1 clique, sem multa ou fidelidade.",
   },
   {
     q: "O que acontece com meus dados se eu cancelar ou terminar o teste de 14 dias?",
@@ -201,7 +201,7 @@ const FAQS = [
   },
   {
     q: "Posso usar no celular como aplicativo?",
-    a: "Sim! O FinTogether é um Web App (PWA): basta abrir no Safari (iPhone) ou Chrome (Android) e tocar em 'Adicionar à Tela de Início' para ter o app completo instalado sem ocupar espaço na loja.",
+    a: "Sim! O FinTogether é um Web App (PWA) com barra inferior mobile e botão '+' para lançar despesas em segundos ou abrir o Acerto do Casal direto do celular: basta abrir no Safari (iPhone) ou Chrome (Android) e tocar em 'Adicionar à Tela de Início' para ter o app completo sem ocupar espaço na loja.",
   },
   {
     q: "Quem é a empresa por trás do FinTogether e qual o prazo de suporte?",
@@ -257,19 +257,36 @@ export default function LandingPage() {
   };
 
   const appDomain = getAppDomain();
+  const defaultHomeUtms = {
+    utm_source: "lp_home",
+    utm_medium: "website",
+    utm_campaign: "fintogether_lp",
+  };
   const loginUrl = buildAppUrl("/login");
-  const starterUrl = buildAppUrl("/register", {
-    plan: "STARTER",
-    billing: billingCycle,
-  });
-  const proUrl = buildAppUrl("/register", {
-    plan: "PRO",
-    billing: billingCycle,
-  });
-  const familyUrl = buildAppUrl("/register", {
-    plan: "FAMILY",
-    billing: billingCycle,
-  });
+  const starterUrl = buildAppUrl(
+    "/register",
+    {
+      plan: "STARTER",
+      billing: billingCycle,
+    },
+    defaultHomeUtms
+  );
+  const proUrl = buildAppUrl(
+    "/register",
+    {
+      plan: "PRO",
+      billing: billingCycle,
+    },
+    defaultHomeUtms
+  );
+  const familyUrl = buildAppUrl(
+    "/register",
+    {
+      plan: "FAMILY",
+      billing: billingCycle,
+    },
+    defaultHomeUtms
+  );
 
   const activeHeroView = HERO_VIEWS[heroView];
 
@@ -712,7 +729,7 @@ export default function LandingPage() {
                   </span>
                   <span className="flex items-center gap-1.5 text-emerald-400 font-medium">
                     <CheckCircle2 className="h-3.5 w-3.5" />
-                    Acerto 50/50 ou proporcional
+                    Acerto 50/50 + Copiar Pix
                   </span>
                 </div>
               </div>
@@ -799,8 +816,9 @@ export default function LandingPage() {
                     <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
                     <span>
                       <strong>Acerto de contas automático:</strong> saiba quem
-                      pagou mais no mês e quanto transferir (50/50 ou
-                      proporcional).
+                      pagou mais no mês, quanto transferir (50/50 ou
+                      proporcional), copie a chave Pix em 1 clique e marque o
+                      mês como acertado.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
@@ -876,14 +894,15 @@ export default function LandingPage() {
                     </span>
                   </div>
                   <h3 className="text-xl font-bold text-slate-900">
-                    Crie sua conta e libere 14 dias grátis
+                    Crie sua conta com 14 dias grátis automáticos
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">
-                    Você cria seu login em segundos, ativa o teste gratuito do
-                    Modo Casal{" "}
-                    <strong className="text-slate-800">sem cartão</strong> e já
-                    escolhe como dividir as contas da casa (50/50 ou
-                    proporcional à renda).
+                    Ao entrar pelo Modo Casal, seu teste gratuito de 14 dias{" "}
+                    <strong className="text-slate-800">
+                      ativa automaticamente sem cartão
+                    </strong>{" "}
+                    — já com conta Carteira e categorias prontas para começar na
+                    hora.
                   </p>
                 </div>
 
@@ -922,13 +941,12 @@ export default function LandingPage() {
                     Convide seu parceiro(a) com privacidade
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">
-                    Envie o convite por e-mail ou link no WhatsApp e defina o
-                    papel (Editor, Admin ou Leitor). Cada um entra com login
-                    próprio —{" "}
+                    Envie o convite por e-mail ou link direto no WhatsApp —{" "}
                     <strong className="text-slate-800">
-                      só o espaço do casal é compartilhado
+                      mesmo se ainda não tiver conta
                     </strong>
-                    .
+                    , o convite fica salvo no cadastro e abre direto no espaço
+                    do casal com logins independentes.
                   </p>
                 </div>
 
@@ -967,13 +985,18 @@ export default function LandingPage() {
                     Lancem os gastos e vejam o acerto do mês
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">
-                    Cada um lança pelo celular em 5 segundos (ou importa OFX /
-                    usa recorrências). O painel identifica quem pagou cada conta
-                    e calcula na hora quanto transferir para fechar o mês.
+                    Cada um lança no celular em 5s pelo botão{" "}
+                    <strong className="text-slate-800">+</strong> (ou importa
+                    OFX / usa fixas e parcelas). A tela de Acerto do Casal
+                    calcula quanto transferir, libera{" "}
+                    <strong className="text-slate-800">
+                      Copiar Pix em 1 clique
+                    </strong>{" "}
+                    e marca o mês como acertado.
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-indigo-50/70 border border-indigo-200/80 p-3.5 space-y-1.5 text-xs">
+                <div className="rounded-xl bg-indigo-50/70 border border-indigo-200/80 p-3.5 space-y-2 text-xs">
                   <div className="flex items-center justify-between text-slate-700">
                     <span>Contas da casa no mês</span>
                     <strong className="text-slate-900">R$ 4.000,00</strong>
@@ -981,6 +1004,14 @@ export default function LandingPage() {
                   <div className="flex items-center justify-between font-bold text-indigo-800 pt-1 border-t border-indigo-200/70">
                     <span>Acerto 50/50 pronto:</span>
                     <span>Marina → Lucas: R$ 400</span>
+                  </div>
+                  <div className="flex items-center gap-2 pt-1 text-[11px]">
+                    <span className="inline-flex items-center gap-1 rounded-md bg-white border border-indigo-200 px-2 py-0.5 font-semibold text-indigo-700">
+                      Copiar Pix
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-md bg-emerald-600 text-white px-2 py-0.5 font-semibold">
+                      Marcar acertado
+                    </span>
                   </div>
                 </div>
               </div>
@@ -1048,9 +1079,13 @@ export default function LandingPage() {
                     Acerto de Contas do Casal
                   </h3>
                   <p className="text-slate-600 text-sm leading-relaxed">
-                    Calcula automaticamente quem pagou mais nas despesas da casa
-                    e mostra exatamente quanto transferir para equilibrar o mês,
-                    seja em divisão igual (50/50) ou proporcional à renda.
+                    Tela dedicada que lista cada gasto da casa, calcula quanto
+                    transferir (50/50 ou proporcional à renda), oferece{" "}
+                    <strong className="text-slate-800">
+                      Copiar Pix em 1 clique
+                    </strong>{" "}
+                    (chave opcional e privada) e permite marcar o mês como
+                    acertado.
                   </p>
                 </div>
 
@@ -1083,13 +1118,13 @@ export default function LandingPage() {
                       <div className="h-full w-[40%] bg-pink-500 rounded-full" />
                     </div>
                   </div>
-                  <div className="rounded-lg bg-indigo-50 border border-indigo-200/70 px-3 py-2 text-xs text-indigo-900 space-y-0.5">
+                  <div className="rounded-lg bg-indigo-50 border border-indigo-200/70 px-3 py-2 text-xs text-indigo-900 space-y-1">
                     <div className="flex items-center justify-between font-semibold">
                       <span>Combinado 50/50 (R$ 2.000 cada)</span>
                       <span className="text-indigo-700">Marina → Lucas: R$ 400</span>
                     </div>
                     <p className="text-[11px] text-indigo-700/90">
-                      Também calcula divisão proporcional à renda (ex.: 60/40) em 1 clique.
+                      Copiar Pix em 1 clique · Marcar como acertado · Proporcional em 1 toque.
                     </p>
                   </div>
                   <div className="pt-1 text-right">
@@ -1296,8 +1331,9 @@ export default function LandingPage() {
                   App PWA + Alertas por E-mail
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
-                  Instale na tela inicial do seu celular e receba lembretes
-                  automáticos no dia do vencimento das suas contas pendentes.
+                  Instale na tela inicial do celular com barra inferior mobile,
+                  botão <strong>+</strong> de lançamento rápido, atalho para o
+                  Acerto do Casal e lembretes automáticos por e-mail.
                 </p>
               </div>
             </div>
@@ -1790,7 +1826,7 @@ export default function LandingPage() {
                   </p>
                   <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-700">
                     <Sparkles className="h-3.5 w-3.5" />
-                    14 dias grátis sem cartão
+                    14 dias grátis automáticos (sem cartão)
                   </div>
                   <div className="mt-4">
                     <span className="text-4xl font-extrabold text-indigo-600">
@@ -1822,7 +1858,7 @@ export default function LandingPage() {
                       <Check className="h-4 w-4 text-indigo-600 shrink-0" />
                       <span>
                         <strong>Acerto de Contas do Casal</strong> (50/50 ou
-                        proporcional)
+                        proporcional, Copiar Pix e mês acertado)
                       </span>
                     </li>
                     <li className="flex items-center gap-2.5">
