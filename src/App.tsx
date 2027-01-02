@@ -360,15 +360,15 @@ export default function LandingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 overflow-x-hidden">
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 overflow-x-clip">
       {/* --- HEADER --- */}
       <header className="fixed top-0 inset-x-0 bg-white/80 backdrop-blur-lg border-b border-slate-200/70 z-50">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+        <div className="container mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
           <a
             href="#"
-            className="flex items-center gap-2.5 font-extrabold text-xl tracking-tight text-slate-900"
+            className="flex items-center gap-2 sm:gap-2.5 font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 shrink-0"
           >
-            <div className="bg-gradient-to-br from-blue-600 to-indigo-600 h-9 w-9 rounded-xl text-white flex items-center justify-center text-sm font-extrabold shadow-sm">
+            <div className="bg-gradient-to-br from-blue-600 to-indigo-600 h-8 w-8 sm:h-9 sm:w-9 rounded-xl text-white flex items-center justify-center text-xs sm:text-sm font-extrabold shadow-sm shrink-0">
               FT
             </div>
             <span>FinTogether</span>
@@ -411,7 +411,7 @@ export default function LandingPage() {
             <Button
               asChild
               size="sm"
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-sm"
+              className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-sm px-2.5 sm:px-3.5 whitespace-nowrap shrink-0"
             >
               <a
                 href={familyUrl}
@@ -424,7 +424,10 @@ export default function LandingPage() {
                   })
                 }
               >
-                Testar 14 Dias Grátis
+                <span className="min-[400px]:hidden">Testar Grátis</span>
+                <span className="hidden min-[400px]:inline">
+                  Testar 14 Dias Grátis
+                </span>
               </a>
             </Button>
             <button
@@ -433,7 +436,7 @@ export default function LandingPage() {
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-nav"
               aria-label={isMobileMenuOpen ? "Fechar menu" : "Abrir menu"}
-              className="md:hidden inline-flex items-center justify-center h-9 w-9 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition-colors"
+              className="md:hidden inline-flex items-center justify-center h-9 w-9 shrink-0 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition-colors"
             >
               {isMobileMenuOpen ? (
                 <X className="h-5 w-5" />
@@ -513,30 +516,30 @@ export default function LandingPage() {
             <div className="absolute top-0 left-1/2 -translate-x-1/2 blur-3xl opacity-25 w-[850px] h-[520px] bg-gradient-to-r from-blue-400 via-indigo-500 to-purple-500 rounded-full" />
           </div>
 
-          <div className="container mx-auto grid lg:grid-cols-12 gap-12 items-center">
+          <div className="container mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Coluna Esquerda: Copywriting & CTAs */}
-            <div className="lg:col-span-7 space-y-7 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs sm:text-sm font-semibold shadow-sm">
-                <Sparkles className="h-4 w-4 text-indigo-600" />
+            <div className="lg:col-span-7 min-w-0 space-y-7 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs sm:text-sm font-semibold shadow-sm max-w-full">
+                <Sparkles className="h-4 w-4 text-indigo-600 shrink-0" />
                 <span>Gestão financeira inteligente para casais</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-slate-900">
+              <h1 className="text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-slate-900 break-words">
                 Finanças a dois,{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
                   sem brigas por planilhas.
                 </span>
               </h1>
 
-              <p className="text-lg sm:text-xl text-slate-600 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+              <p className="text-base sm:text-xl text-slate-600 max-w-lg mx-auto lg:mx-0 leading-relaxed">
                 Divisão justa para as despesas da casa e privacidade para o dinheiro de cada um. Tudo sincronizado no celular em tempo real.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-1">
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-1">
                 <Button
                   asChild
                   size="lg"
-                  className="w-full sm:w-auto h-14 px-8 bg-indigo-600 hover:bg-indigo-700 text-white text-base font-bold rounded-xl shadow-lg shadow-indigo-600/25 transition-all"
+                  className="w-full sm:w-auto min-h-14 h-auto py-3 px-5 sm:px-8 bg-indigo-600 hover:bg-indigo-700 text-white text-sm sm:text-base font-bold rounded-xl shadow-lg shadow-indigo-600/25 transition-all"
                 >
                   <a
                     href={familyUrl}
@@ -550,16 +553,16 @@ export default function LandingPage() {
                     }
                   >
                     Testar Modo Casal Grátis (14 dias)
-                    <ArrowRight className="ml-2 h-5 w-5" />
+                    <ArrowRight className="ml-1.5 h-5 w-5 shrink-0" />
                   </a>
                 </Button>
                 <Button
                   size="lg"
                   variant="outline"
-                  className="w-full sm:w-auto h-14 px-7 text-base font-semibold rounded-xl border-slate-300 bg-white hover:bg-slate-100 text-slate-700 shadow-sm flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto min-h-14 h-auto py-3 px-5 sm:px-7 text-sm sm:text-base font-semibold rounded-xl border-slate-300 bg-white hover:bg-slate-100 text-slate-700 shadow-sm flex items-center justify-center gap-2"
                   onClick={() => handleOpenVideoModal("hero")}
                 >
-                  <Play className="h-4 w-4 fill-indigo-600 text-indigo-600" />
+                  <Play className="h-4 w-4 fill-indigo-600 text-indigo-600 shrink-0" />
                   Assistir Vídeo (18s)
                 </Button>
               </div>
@@ -581,18 +584,18 @@ export default function LandingPage() {
             </div>
 
             {/* Coluna Direita: Mockup Realista e Focado do Produto */}
-            <div className="lg:col-span-5 relative">
-              <div className="absolute -inset-4 bg-gradient-to-tr from-blue-500/20 to-indigo-500/20 blur-2xl rounded-3xl" />
+            <div className="lg:col-span-5 min-w-0 relative">
+              <div className="absolute inset-0 sm:-inset-4 bg-gradient-to-tr from-blue-500/20 to-indigo-500/20 blur-2xl rounded-3xl pointer-events-none" />
 
-              <div className="relative bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl text-white space-y-4">
+              <div className="relative bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl text-white space-y-4">
                 {/* Barra de Topo do Workspace */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3.5">
-                  <div className="flex items-center gap-2.5">
-                    <div className="h-8 w-8 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-xs shadow-inner">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="h-8 w-8 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-xs shadow-inner shrink-0">
                       FT
                     </div>
-                    <div>
-                      <div className="text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                    <div className="min-w-0">
+                      <div className="text-xs sm:text-sm font-bold flex flex-wrap items-center gap-1.5">
                         Espaço do Casal
                         <span className="bg-indigo-500/20 text-indigo-200 text-[11px] px-2 py-0.5 rounded font-semibold border border-indigo-500/30">
                           CASAL
@@ -608,7 +611,7 @@ export default function LandingPage() {
                   <div
                     role="group"
                     aria-label="Filtrar quem pagou no espaço do casal"
-                    className="bg-slate-800/90 rounded-lg p-1 flex gap-1 text-xs font-semibold border border-slate-700/60"
+                    className="bg-slate-800/90 rounded-lg p-1 flex flex-wrap gap-1 text-xs font-semibold border border-slate-700/60"
                   >
                     {HERO_VIEW_ORDER.map((viewKey) => {
                       const isActive = heroView === viewKey;
@@ -632,8 +635,8 @@ export default function LandingPage() {
                 </div>
 
                 {/* Resumo da Visão Selecionada */}
-                <div className="bg-slate-800/60 border border-slate-700/60 rounded-xl px-4 py-3 flex items-center justify-between gap-2">
-                  <div>
+                <div className="bg-slate-800/60 border border-slate-700/60 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                  <div className="min-w-0">
                     <div className="text-xs text-slate-300">
                       {activeHeroView.balanceLabel}
                     </div>
@@ -694,16 +697,16 @@ export default function LandingPage() {
                   {activeHeroView.transactions.map((tx) => (
                     <div
                       key={tx.id}
-                      className="bg-slate-800/70 border border-slate-700/50 rounded-xl p-3 flex items-center justify-between text-xs sm:text-sm"
+                      className="bg-slate-800/70 border border-slate-700/50 rounded-xl p-3 flex items-center justify-between gap-2 text-xs sm:text-sm"
                     >
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex items-center gap-2.5 min-w-0">
                         <div
-                          className={`h-7 w-7 rounded-full flex items-center justify-center font-bold text-xs ${tx.avatarClass}`}
+                          className={`h-7 w-7 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${tx.avatarClass}`}
                         >
                           {tx.initial}
                         </div>
-                        <div>
-                          <div className="font-semibold text-white">
+                        <div className="min-w-0">
+                          <div className="font-semibold text-white truncate">
                             {tx.title}
                           </div>
                           <div className="text-xs text-slate-300">
@@ -714,7 +717,7 @@ export default function LandingPage() {
                           </div>
                         </div>
                       </div>
-                      <span className="font-bold text-rose-300 text-sm shrink-0">
+                      <span className="font-bold text-rose-300 text-xs sm:text-sm shrink-0">
                         {tx.amount}
                       </span>
                     </div>
@@ -837,7 +840,7 @@ export default function LandingPage() {
               <Button
                 asChild
                 size="lg"
-                className="h-12 px-7 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md shadow-indigo-600/20"
+                className="w-full sm:w-auto min-h-12 h-auto py-3 px-5 sm:px-7 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md shadow-indigo-600/20"
               >
                 <a
                   href={familyUrl}
@@ -851,7 +854,7 @@ export default function LandingPage() {
                   }
                 >
                   Testar o Acerto do Casal Grátis (14 dias)
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  <ArrowRight className="ml-1.5 h-4 w-4 shrink-0" />
                 </a>
               </Button>
               <p className="text-xs text-slate-600">
@@ -997,15 +1000,15 @@ export default function LandingPage() {
                 </div>
 
                 <div className="rounded-xl bg-indigo-50/70 border border-indigo-200/80 p-3.5 space-y-2 text-xs">
-                  <div className="flex items-center justify-between text-slate-700">
+                  <div className="flex flex-wrap items-center justify-between gap-1 text-slate-700">
                     <span>Contas da casa no mês</span>
                     <strong className="text-slate-900">R$ 4.000,00</strong>
                   </div>
-                  <div className="flex items-center justify-between font-bold text-indigo-800 pt-1 border-t border-indigo-200/70">
+                  <div className="flex flex-wrap items-center justify-between gap-1 font-bold text-indigo-800 pt-1 border-t border-indigo-200/70">
                     <span>Acerto 50/50 pronto:</span>
                     <span>Marina → Lucas: R$ 400</span>
                   </div>
-                  <div className="flex items-center gap-2 pt-1 text-[11px]">
+                  <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
                     <span className="inline-flex items-center gap-1 rounded-md bg-white border border-indigo-200 px-2 py-0.5 font-semibold text-indigo-700">
                       Copiar Pix
                     </span>
@@ -1021,7 +1024,7 @@ export default function LandingPage() {
               <Button
                 asChild
                 size="lg"
-                className="h-12 px-7 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md shadow-indigo-600/20"
+                className="w-full sm:w-auto min-h-12 h-auto py-3 px-5 sm:px-7 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md shadow-indigo-600/20"
               >
                 <a
                   href={familyUrl}
@@ -1035,7 +1038,7 @@ export default function LandingPage() {
                   }
                 >
                   Começar Agora — 14 Dias Grátis no Modo Casal
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  <ArrowRight className="ml-1.5 h-4 w-4 shrink-0" />
                 </a>
               </Button>
               <p className="text-xs text-slate-600">
@@ -1119,7 +1122,7 @@ export default function LandingPage() {
                     </div>
                   </div>
                   <div className="rounded-lg bg-indigo-50 border border-indigo-200/70 px-3 py-2 text-xs text-indigo-900 space-y-1">
-                    <div className="flex items-center justify-between font-semibold">
+                    <div className="flex flex-wrap items-center justify-between gap-1 font-semibold">
                       <span>Combinado 50/50 (R$ 2.000 cada)</span>
                       <span className="text-indigo-700">Marina → Lucas: R$ 400</span>
                     </div>
@@ -1462,7 +1465,7 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 pt-2">
               <div className="rounded-2xl border border-slate-200 bg-white p-5 flex items-start gap-3">
                 <Lock className="h-5 w-5 text-indigo-600 shrink-0 mt-0.5" />
                 <div>
@@ -1518,9 +1521,9 @@ export default function LandingPage() {
             </div>
 
             {/* Bloco Transparente: Quem constrói o FinTogether */}
-            <div className="rounded-3xl border border-slate-200 bg-slate-50/80 p-7 sm:p-9">
+            <div className="rounded-3xl border border-slate-200 bg-slate-50/80 p-6 sm:p-9">
               <div className="grid lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-7 space-y-3">
+                <div className="lg:col-span-7 min-w-0 space-y-3">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-bold">
                     Transparência de quem constrói
                   </span>
@@ -1543,7 +1546,7 @@ export default function LandingPage() {
                   </p>
                 </div>
 
-                <div className="lg:col-span-5 grid gap-3 text-xs">
+                <div className="lg:col-span-5 min-w-0 grid gap-3 text-xs">
                   <div className="rounded-2xl bg-white border border-slate-200 p-4 flex items-start gap-3">
                     <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
                     <div>
@@ -1583,7 +1586,7 @@ export default function LandingPage() {
               <Button
                 asChild
                 size="lg"
-                className="h-12 px-7 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md shadow-indigo-600/20"
+                className="w-full sm:w-auto min-h-12 h-auto py-3 px-5 sm:px-7 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md shadow-indigo-600/20"
               >
                 <a
                   href={familyUrl}
@@ -1597,7 +1600,7 @@ export default function LandingPage() {
                   }
                 >
                   Começar 14 Dias Grátis no Modo Casal
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  <ArrowRight className="ml-1.5 h-4 w-4 shrink-0" />
                 </a>
               </Button>
               <p className="text-xs text-slate-600">
@@ -1628,13 +1631,13 @@ export default function LandingPage() {
                 <div
                   role="group"
                   aria-label="Periodicidade da cobrança"
-                  className="bg-slate-100 p-1.5 rounded-full inline-flex items-center gap-1 border border-slate-200"
+                  className="bg-slate-100 p-1.5 rounded-full inline-flex flex-wrap items-center justify-center gap-1 border border-slate-200 max-w-full"
                 >
                   <button
                     type="button"
                     aria-pressed={billingCycle === "MONTHLY"}
                     onClick={() => handleBillingChange("MONTHLY")}
-                    className={`px-5 py-2 rounded-full text-xs font-bold transition-all ${
+                    className={`px-4 sm:px-5 py-2 rounded-full text-xs font-bold transition-all ${
                       billingCycle === "MONTHLY"
                         ? "bg-white text-slate-900 shadow-sm"
                         : "text-slate-600 hover:text-slate-900"
@@ -1646,14 +1649,14 @@ export default function LandingPage() {
                     type="button"
                     aria-pressed={billingCycle === "YEARLY"}
                     onClick={() => handleBillingChange("YEARLY")}
-                    className={`px-5 py-2 rounded-full text-xs font-bold transition-all flex items-center gap-2 ${
+                    className={`px-4 sm:px-5 py-2 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 sm:gap-2 ${
                       billingCycle === "YEARLY"
                         ? "bg-white text-slate-900 shadow-sm"
                         : "text-slate-600 hover:text-slate-900"
                     }`}
                   >
                     Anual
-                    <span className="bg-emerald-100 text-emerald-700 text-[10px] font-extrabold px-2 py-0.5 rounded-full">
+                    <span className="bg-emerald-100 text-emerald-700 text-[10px] font-extrabold px-2 py-0.5 rounded-full whitespace-nowrap">
                       2 MESES GRÁTIS
                     </span>
                   </button>
@@ -1996,7 +1999,7 @@ export default function LandingPage() {
               <Button
                 asChild
                 size="lg"
-                className="h-14 px-10 bg-indigo-600 hover:bg-indigo-500 text-white text-lg font-bold rounded-full shadow-lg"
+                className="w-full sm:w-auto min-h-14 h-auto py-3.5 px-6 sm:px-10 bg-indigo-600 hover:bg-indigo-500 text-white text-base sm:text-lg font-bold rounded-full shadow-lg"
               >
                 <a
                   href={familyUrl}
@@ -2010,7 +2013,7 @@ export default function LandingPage() {
                   }
                 >
                   Testar Modo Casal Grátis (14 dias)
-                  <ArrowRight className="ml-2 h-5 w-5" />
+                  <ArrowRight className="ml-1.5 h-5 w-5 shrink-0" />
                 </a>
               </Button>
               <p className="text-xs text-slate-400">
@@ -2279,7 +2282,7 @@ export default function LandingPage() {
                 <li>
                   <a
                     href="mailto:privacidade@fintogether.com.br"
-                    className="hover:text-white transition-colors text-xs text-slate-400"
+                    className="hover:text-white transition-colors text-xs text-slate-400 break-all"
                   >
                     DPO / Privacidade: privacidade@fintogether.com.br
                   </a>

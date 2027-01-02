@@ -133,24 +133,24 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
   }, [page]);
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-900">
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 overflow-x-clip">
       <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-lg border-b border-slate-200/80">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between max-w-5xl">
+        <div className="container mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2 max-w-5xl">
           <a
             href="/"
             onClick={(e) => {
               e.preventDefault();
               onNavigate("/");
             }}
-            className="flex items-center gap-2.5 font-extrabold text-lg text-slate-900"
+            className="flex items-center gap-2 sm:gap-2.5 font-extrabold text-lg text-slate-900 shrink-0"
           >
-            <div className="bg-indigo-600 text-white h-8 w-8 rounded-lg flex items-center justify-center text-xs font-extrabold">
+            <div className="bg-indigo-600 text-white h-8 w-8 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0">
               FT
             </div>
             <span>FinTogether</span>
           </a>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <a
               href="/"
               onClick={(e) => {
@@ -165,7 +165,7 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
             <Button
               asChild
               size="sm"
-              className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold"
+              className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold px-2.5 sm:px-3.5 whitespace-nowrap shrink-0"
             >
               <a
                 href={registerUrl}
@@ -179,7 +179,10 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
                   })
                 }
               >
-                Testar 14 Dias Grátis
+                <span className="min-[380px]:hidden">Testar Grátis</span>
+                <span className="hidden min-[380px]:inline">
+                  Testar 14 Dias Grátis
+                </span>
               </a>
             </Button>
           </div>
@@ -211,11 +214,11 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2">
             <Button
               asChild
               size="lg"
-              className="h-12 px-7 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold"
+              className="w-full sm:w-auto min-h-12 h-auto py-3 px-5 sm:px-7 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold"
             >
               <a
                 href={registerUrl}
@@ -230,14 +233,14 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
                 }
               >
                 Testar Modo Casal Grátis (14 dias)
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <ArrowRight className="ml-1.5 h-4 w-4 shrink-0" />
               </a>
             </Button>
             <Button
               asChild
               size="lg"
               variant="outline"
-              className="h-12 px-6 rounded-xl font-semibold"
+              className="w-full sm:w-auto min-h-12 h-auto py-3 px-5 sm:px-6 rounded-xl font-semibold"
             >
               <a
                 href={starterUrl}
@@ -358,7 +361,7 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
           </div>
         </section>
 
-        <section className="bg-slate-900 text-white rounded-3xl p-8 sm:p-10 text-center space-y-5">
+        <section className="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 text-center space-y-5">
           <h2 className="text-2xl sm:text-3xl font-extrabold">
             {page.ctaTitle}
           </h2>
@@ -367,7 +370,7 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
             <Button
               asChild
               size="lg"
-              className="h-12 px-8 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold"
+              className="w-full sm:w-auto min-h-12 h-auto py-3 px-5 sm:px-8 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold"
             >
               <a
                 href={registerUrl}
@@ -382,7 +385,7 @@ export function SeoGuidePage({ slug, onNavigate }: SeoGuidePageProps) {
                 }
               >
                 Testar 14 Dias Grátis (Sem Cartão)
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <ArrowRight className="ml-1.5 h-4 w-4 shrink-0" />
               </a>
             </Button>
           </div>

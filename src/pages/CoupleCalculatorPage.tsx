@@ -336,25 +336,25 @@ export function CoupleCalculatorPage({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-900">
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 overflow-x-clip">
       {/* Header */}
       <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-lg border-b border-slate-200/80">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between max-w-6xl">
+        <div className="container mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2 max-w-6xl">
           <a
             href="/"
             onClick={(e) => {
               e.preventDefault();
               onNavigate("/");
             }}
-            className="flex items-center gap-2.5 font-extrabold text-lg text-slate-900"
+            className="flex items-center gap-2 sm:gap-2.5 font-extrabold text-lg text-slate-900 shrink-0"
           >
-            <div className="bg-indigo-600 text-white h-8 w-8 rounded-lg flex items-center justify-center text-xs font-extrabold">
+            <div className="bg-indigo-600 text-white h-8 w-8 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0">
               FT
             </div>
             <span>FinTogether</span>
           </a>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <a
               href="/"
               onClick={(e) => {
@@ -369,7 +369,7 @@ export function CoupleCalculatorPage({
             <Button
               asChild
               size="sm"
-              className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold"
+              className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold px-2.5 sm:px-3.5 whitespace-nowrap shrink-0"
             >
               <a
                 href={trialUrl}
@@ -383,7 +383,10 @@ export function CoupleCalculatorPage({
                   })
                 }
               >
-                Testar 14 Dias Grátis
+                <span className="min-[380px]:hidden">Testar Grátis</span>
+                <span className="hidden min-[380px]:inline">
+                  Testar 14 Dias Grátis
+                </span>
               </a>
             </Button>
           </div>
@@ -415,7 +418,7 @@ export function CoupleCalculatorPage({
           className="grid lg:grid-cols-12 gap-6 items-start"
         >
           {/* Coluna Esquerda: Inputs */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 min-w-0 space-y-6">
             {/* Bloco 1: Casal & Regra de Divisão */}
             <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -625,7 +628,7 @@ export function CoupleCalculatorPage({
                       }
                       placeholder="Ex.: Mercado, Aluguel..."
                       aria-label="Descrição da despesa"
-                      className="col-span-12 sm:col-span-5 h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="col-span-12 sm:col-span-5 min-w-0 h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
                     <input
                       type="text"
@@ -636,7 +639,7 @@ export function CoupleCalculatorPage({
                       }
                       placeholder="R$ 0,00"
                       aria-label="Valor da despesa"
-                      className="col-span-5 sm:col-span-3 h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="col-span-5 sm:col-span-3 min-w-0 h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
                     <select
                       value={item.paidBy}
@@ -646,7 +649,7 @@ export function CoupleCalculatorPage({
                         })
                       }
                       aria-label="Quem pagou esta despesa"
-                      className="col-span-5 sm:col-span-3 h-9 rounded-lg border border-slate-300 bg-white px-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="col-span-5 sm:col-span-3 min-w-0 h-9 rounded-lg border border-slate-300 bg-white px-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     >
                       <option value="P1">Pago por {displayName1}</option>
                       <option value="P2">Pago por {displayName2}</option>
@@ -679,8 +682,8 @@ export function CoupleCalculatorPage({
           </div>
 
           {/* Coluna Direita: Resultado em Tempo Real */}
-          <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-20">
-            <div className="bg-slate-900 text-white rounded-3xl p-6 sm:p-7 shadow-xl border border-slate-800 space-y-5">
+          <div className="lg:col-span-5 min-w-0 space-y-5 lg:sticky lg:top-20">
+            <div className="bg-slate-900 text-white rounded-3xl p-5 sm:p-7 shadow-xl border border-slate-800 space-y-5">
               <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-4">
                 <div>
                   <span className="text-xs font-semibold uppercase tracking-wider text-indigo-300">
@@ -781,20 +784,20 @@ export function CoupleCalculatorPage({
               </div>
 
               {/* Compartilhar resultado */}
-              <div className="grid grid-cols-2 gap-2.5 pt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                 <Button
                   type="button"
                   onClick={handleShareWhatsApp}
-                  className="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl h-10 text-xs"
+                  className="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl min-h-10 h-auto py-2 px-3 text-xs"
                 >
-                  <MessageCircle className="h-4 w-4 mr-1.5" />
+                  <MessageCircle className="h-4 w-4 mr-1.5 shrink-0" />
                   Enviar no WhatsApp
                 </Button>
                 <Button
                   type="button"
                   variant="outline"
                   onClick={handleCopySummary}
-                  className="bg-slate-800 border-slate-700 text-slate-100 hover:bg-slate-700 hover:text-white font-semibold rounded-xl h-10 text-xs"
+                  className="bg-slate-800 border-slate-700 text-slate-100 hover:bg-slate-700 hover:text-white font-semibold rounded-xl min-h-10 h-auto py-2 px-3 text-xs"
                 >
                   {copied ? (
                     <>
@@ -830,7 +833,7 @@ export function CoupleCalculatorPage({
               </p>
               <Button
                 asChild
-                className="w-full h-12 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-sm"
+                className="w-full min-h-12 h-auto py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-sm"
               >
                 <a
                   href={trialUrl}
@@ -845,7 +848,7 @@ export function CoupleCalculatorPage({
                   }
                 >
                   Salvar e Testar 14 Dias Grátis (Sem Cartão)
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  <ArrowRight className="ml-1.5 h-4 w-4 shrink-0" />
                 </a>
               </Button>
               <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-slate-500">
